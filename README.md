@@ -100,4 +100,4 @@ The native evidence covers registered, bounded protocols on QNX 8 x86-64 in QEMU
 | `tests/`, `benchmarks/`, `scripts/`, `.github/` | Regression tests, comparison methods, reproduction and CI |
 | `docs/` | [Codelab](docs/CODELAB.md), [reproduction](docs/REPRODUCTION.md) and [publication audit](docs/SUBMISSION_READINESS.md) |
 
-Original code is Apache-2.0. This owner-directed student project used substantial AI assistance. [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [AI assistance](AI_ASSISTANCE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+CONTINUUM was designed and developed by Pranav Pokkula using AI-assisted engineering tools. Original code is Apache-2.0. [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [AI assistance](AI_ASSISTANCE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)

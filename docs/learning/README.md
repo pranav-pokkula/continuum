@@ -64,7 +64,7 @@ Read the frozen case manifest before looking at results. Write down a failure ca
 | What does a missing reply prove? | The client did not receive its acknowledgment. Look for evidence of the lasting effect before deciding to retry. |
 | What can the certificate establish? | Its finite policy satisfies its declared successors, evidence and termination checks. Unmodeled faults, physical timing and deployment assumptions remain outside that statement. |
 | How would you use this on another product? | Supply a scenario and contract vocabulary, declare hidden state and allowed actions, and implement a bounded native adapter for the owned workload. Synthetic fixtures exercise only the planner. |
-| Who did the work? | The owner directed the scope and supplied the licensed environment. The owner reports the original SDK setup and Hello World, and personally authenticated the target. Codex produced substantial code, tests and documentation and ran the recorded project checks. Describe additional personal exercises only after doing them. |
+| Who did the work? | Pranav Pokkula created CONTINUUM, directed its research and development, and authenticated the QNX target. See the [attribution record](../../AI_ASSISTANCE.md) for the division of contributions. |
 
 Keep a learning log with the date, command, your prediction, observed result, evidence line and what changed in your understanding. For an email answer, start with the observed failure, cite one line of evidence, explain the model limit and say exactly what you personally verified. [Authorship record](../../AI_ASSISTANCE.md)
 
