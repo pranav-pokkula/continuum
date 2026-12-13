@@ -126,6 +126,7 @@ export function Guide({go}:{go:(view:string,step:number)=>void}){
     <h2>Follow a release decision</h2><p>Start with a checked release, inspect a decision that fails without more information, and follow the result back to its measurements.</p>
     <ol className="review-stops">{steps.map(([title,summary,view],i)=><li key={view}><span>{i+1}</span><button onClick={()=>go(view,i)}><strong>{title}</strong><small>{summary}</small><ChevronRight size={17}/></button></li>)}</ol>
     <p>In the Passport case selector, choose Industrial schema inspection to see how the observed schema determines which executable to activate. Choose Git conflict recovery for the external application experiment.</p>
+    <a href="https://github.com/pranav-pokkula/continuum" className="text-button">Browse the source repository <ArrowRight size={14}/></a>
     <a href="./docs/codelab/index.html#contract" className="text-button">Run your first Recovery Contract gate <ArrowRight size={14}/></a>
     <a href="./docs/codelab/counter.html" className="text-button">Work through the interactive codelab <ArrowRight size={14}/></a></section></div>
 }

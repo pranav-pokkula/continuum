@@ -1,5 +1,7 @@
 # Publication and reproduction
 
+[Public source](https://github.com/pranav-pokkula/continuum) · [Guided Review](https://continuum-tau-ten.vercel.app/?view=guide) · [Codelab](https://continuum-tau-ten.vercel.app/docs/codelab/)
+
 The public workstation is the recorded-only export. Its routes and JSON files are static. For local preview from the checkout root, build with Node.js 22 and Python 3.9+.
 
 ```sh

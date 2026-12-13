@@ -6,7 +6,11 @@ CONTINUUM tests what an embedded software release can recover after an interrupt
 
 **QNX 8 · Python 3.9+ · C11 · Apache-2.0**
 
-[Quick start](#quick-start) · [Codelab source](docs/codelab/index.html) · [Architecture](ARCHITECTURE.md) · [Native evidence](EVIDENCE_INDEX.md) · [Demonstration guide](docs/DEMO_SCRIPT.md)
+[![Recorded recovery verification](https://github.com/pranav-pokkula/continuum/actions/workflows/host.yml/badge.svg?branch=main)](https://github.com/pranav-pokkula/continuum/actions/workflows/host.yml)
+
+[Live workstation](https://continuum-tau-ten.vercel.app/?view=guide) · [Interactive codelab](https://continuum-tau-ten.vercel.app/docs/codelab/) · [Quick start](#quick-start) · [Architecture](ARCHITECTURE.md) · [Native evidence](EVIDENCE_INDEX.md)
+
+Demo video: YouTube URL pending owner upload. [Demonstration guide](docs/DEMO_SCRIPT.md)
 
 ## A restart leaves a question open
 
@@ -23,9 +27,11 @@ The goal was exactly one effect. Both blind choices violated it in one history. 
 
 ## Quick start
 
-From a source checkout or an extracted source ZIP, use Python 3.9 or newer. Recorded verification requires neither the QNX SDK nor third-party Python packages. These commands assume fresh output paths.
+From a source checkout or an extracted source ZIP, use Python 3.9 or newer. Recorded verification requires neither the QNX SDK nor third-party Python packages. These commands assume fresh output paths. If you already extracted the ZIP, start with the Python commands.
 
 ```sh
+git clone https://github.com/pranav-pokkula/continuum.git
+cd continuum
 python3 bin/continuum init --adapter industrial-pair-v1 recovery.contract.json
 python3 bin/continuum validate recovery.contract.json
 python3 bin/continuum gate recovery.contract.json --output build/paired-passport

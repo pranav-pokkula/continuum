@@ -15,3 +15,10 @@ The Release Passport turns those experiments into something an engineer can revi
 QNX supplies the synchronous messages, process boundaries and restarts that make the counter and industrial experiments observable. These are controlled workloads on QNX 8 in QEMU. The models cover declared interruptions and small, explicit action sets. The 324 decision-table comparisons are finite model tests. A host-side mutation removing fsync survived. Physical power loss, worst-case timing and field adoption remain unverified.
 
 This owner-directed student project used extensive AI assistance in research, design, implementation, experiments, validation and presentation. The runtime decisions use deterministic algorithms. The owner directed the work, chose the license and authenticated the licensed environment. Independent human reviewer participation has yet to be recorded.
+
+## Project links
+
+- [GitHub source](https://github.com/pranav-pokkula/continuum)
+- [Live Guided Review](https://continuum-tau-ten.vercel.app/?view=guide)
+- [Interactive codelab](https://continuum-tau-ten.vercel.app/docs/codelab/)
+- YouTube demonstration: [URL pending owner upload]
