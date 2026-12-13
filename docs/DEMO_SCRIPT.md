@@ -1,6 +1,8 @@
 # Before you ship, rehearse the way back
 
-The final film is a caption-led 2:49 MP4. It uses original motion diagrams, recorded observations, the actual workstation and outputs from two real independent checker invocations. Motion diagrams are labeled. The native experiments occurred during acquisition, separately from rendering.
+The primary 2:49 demonstration adds AI-generated English narration and synchronized captions to the original picture. The caption-only edition remains available. [Narrated demonstration](https://youtu.be/-sRhJjBfKG8) · [Caption-only demonstration](https://youtu.be/Lz0pHefKGjU)
+
+The original cut is a caption-led 2:49 MP4. It uses original motion diagrams, recorded observations, the actual workstation and outputs from two real independent checker invocations. Motion diagrams are labeled. The native experiments occurred during acquisition, separately from rendering.
 
 | Time | What to inspect |
 |---|---|
@@ -21,6 +23,6 @@ node demo/film/render.mjs build/film-site build/film-output
 ffprobe -v error -show_streams -show_format build/film-output/continuum.mp4
 ```
 
-The output has a 1600 × 900 H.264 video stream, English switchable subtitles and captions in the frames. It is intentionally silent. The film has no music, synthetic voice or external stock footage. The renderer also writes the cover, two screenshots and WebVTT captions. [Production assets](../demo/film) · [Media notices](../THIRD_PARTY_NOTICES.md)
+The output has a 1600 × 900 H.264 video stream, English switchable subtitles and captions in the frames. This renderer produces the silent caption-only edition. The film has no music, synthetic voice or external stock footage. The renderer also writes the cover, two screenshots and WebVTT captions. [Production assets](../demo/film) · [Media notices](../THIRD_PARTY_NOTICES.md)
 
 The exact hashes and stream metadata for the reviewed cut are in [the edition receipt](../demo/film/edition.json). Rendering again can produce different encodings on another host. The public packager compares the selected cut against this receipt before copying it.
