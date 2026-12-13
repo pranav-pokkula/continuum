@@ -1,0 +1,35 @@
+name: Verify recorded Recovery Contract
+on:
+  workflow_call:
+    inputs:
+      toolkit_repository:
+        required: true
+        type: string
+      toolkit_revision:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  recorded:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require a pinned tooling release
+        env:
+          TOOLKIT_REVISION: ${{ inputs.toolkit_revision }}
+        run: '[[ "$TOOLKIT_REVISION" =~ ^[a-f0-9]{40}$ ]]'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: application
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: ${{ inputs.toolkit_repository }}
+          ref: ${{ inputs.toolkit_revision }}
+          path: toolkit
+          persist-credentials: false
+      - name: Verify the application contract against the reviewed QNX acquisition
+        run: |
+          test -f application/recovery.contract.json
+          test ! -L application/recovery.contract.json
+          toolkit/bin/continuum gate application/recovery.contract.json --output "$RUNNER_TEMP/passport"

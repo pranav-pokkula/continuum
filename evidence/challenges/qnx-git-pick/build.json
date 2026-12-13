@@ -1,0 +1,8 @@
+{
+  "binary_sha256": {
+    "git": "9a9e797a4f0e08160f4cdb8788c5280467737495c91bec55d5a19e684369aa3d"
+  },
+  "source_sha256": {
+    "integrations/git-pick/run.sh": "8b4971eb0513ebaf77e95317adcd785420b1ef1f88637b903e331b49bb6da68d"
+  }
+}

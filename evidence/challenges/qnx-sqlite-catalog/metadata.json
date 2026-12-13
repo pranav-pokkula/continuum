@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "id": "catalog-06cba47084bf4311ba3f01419c969790",
+  "scenario": "sqlite-catalog",
+  "scenario_sha256": "974816b7127c87f61cda91fbdd97969050f15bff5ddaa203044278690d4cc62f",
+  "classification": "actual_native_qnx",
+  "binary_sha256": {
+    "sqlite3": "d1c206c2f74720ed6ef2f9d48e08339ff138729d4a909f95e4aa5024101acda7"
+  },
+  "complete": true,
+  "environment": {
+    "target": "QNX 8.0.0 x86_64",
+    "compiler": "Preinstalled guest executable; build compiler unknown",
+    "sqlite": "WARNING: attempt to configure SQLite after initialization.\nWARNING: attempt to configure SQLite after initialization.\nWARNING: attempt to configure SQLite after initialization.\n3.50.4 2025-07-30 19:33:53 4d8adfb30e03f9cf27f800a2c1ba3c48fb4ca1b08b0f5ed59a4d5ecbf45e20a3 (64-bit)"
+  },
+  "reproduce": "python3 scripts/sqlite_catalog.py --output .continuum/new-catalog-run"
+}

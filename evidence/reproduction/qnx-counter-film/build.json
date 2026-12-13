@@ -1,0 +1,14 @@
+{
+  "command": "make -B -C native/ambiguity -j1",
+  "compiler": "QNX qcc GCC 12.2.0 gcc_ntox86_64",
+  "source_sha256": {
+    "Makefile": "58091b832f790fd5cb855e29f08430d41489fcac923633fc9caf897a1dad2774",
+    "counter.c": "b781ba7fb40213f645e5ab01cb5eda0c33fb2b8b280dd6348b31fb025bf85b35",
+    "counter.h": "b62d756b936c69bf8288a634d151741ccfe5feafb1dc6f0bfe04599b28d80631",
+    "protocol.json": "1f997a1b0e5408e7aa2208e942268052b39c95f22f7a7b3847c269cce014ff3c",
+    "record.c": "3461aa60280be0318692cd32cd9b658a851384ef84ae55492f5f288876fc6fb5"
+  },
+  "binary_sha256": {
+    "counter-lab": "d4d7204591ec84198bfee4ef3776eb46059deb4c27dcfa70835b3f500d2f0cb0"
+  }
+}

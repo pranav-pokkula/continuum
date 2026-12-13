@@ -1,0 +1,34 @@
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+{"check":"split.stopped","verdict":"PASS","observed":"empty","items":"1=pump=30,2=valve=12"}
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+{"check":"split.rebuilt","verdict":"PASS","observed":"1=PUMP,2=VALVE","items":"1=pump=30,2=valve=12"}
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+{"check":"atomic.stopped","verdict":"PASS","observed":"1=pump,2=valve","items":"1=pump=30,2=valve=12"}
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+WARNING: attempt to configure SQLite after initialization.
+{"check":"atomic.rebuilt","verdict":"PASS","observed":"1=PUMP,2=VALVE","items":"1=pump=30,2=valve=12"}

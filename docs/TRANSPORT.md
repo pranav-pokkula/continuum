@@ -1,0 +1,11 @@
+# Local target transport
+
+`scripts/qnx.py` uses the existing Colima context, build container and QEMU image. Configuration defaults live in `scripts/config.example.json`. Set local overrides in `.continuum/config.json`. Keep local configuration untracked. The SSH destination is fixed to loopback. The QEMU launcher opens Unix-domain serial and monitor sockets inside a private directory. SSH performs strict host-key checks and can reuse the owner's authenticated control connection.
+
+Every experiment verifies the target OS and architecture, hashes the original native sources and checks every local binary against the build receipt. A fresh deployment uses a random private directory. Uploads are read back and hashed before any service starts. Raw output, errors, runner status, compiled artifact identities, scenario identity and contract events are retained. Sealing happens on partial acquisitions as well. An incomplete run cannot certify a release.
+
+The runner verifies its own child process identities, tests each child via IPC and reaps the children it created. Cancellation places a marker in that deployment when a run is active. The guest output reader checks it between events and closes its FIFO on cancellation. The runner handles the broken pipe and stops between bounded operations. Cleanup waits for the active marker to clear. Loss of the entire SSH transport may leave disposable files until snapshot shutdown. The target runner also detects termination and broken output channels. Keep the guest running until evidence has returned. `stop-target` requests a guest sync when authenticated, then closes only the project-owned QEMU monitor. This ends the disposable VM session.
+
+The host CI adapter builds the same runner, version logic and application record code with a small POSIX service loop and Unix sockets. A separate manifest records the host compiler and binary identities. It tests persistence, lifecycle and release logic on the host. QNX channel semantics require the QNX target run.
+
+The target reports processor architecture with `uname -p`. The adapter requests system, release and processor fields separately because the guest can concatenate output from combined flags. [QNX target uname reference](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/u/uname-target.html)

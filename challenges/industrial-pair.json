@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "id": "industrial-pair",
+  "components": {
+    "sensor": [
+      "2"
+    ],
+    "controller": [
+      "2"
+    ],
+    "config": [
+      "1",
+      "2"
+    ]
+  },
+  "initial": {
+    "before": "before.initial",
+    "after": "after.initial"
+  },
+  "goal": {
+    "deployment": "paired"
+  },
+  "invariant": "The persistent threshold remains 45000 and the committed schema is preserved during recovery.",
+  "fault_budget": 1,
+  "assumptions": [
+    "One deterministic writer exit before recovery. No concurrent update or further fault.",
+    "Required deployment pairs are config v1 with schema 1 or config v2 with schema 2."
+  ],
+  "limits": {
+    "beliefs": 128,
+    "choices": 256,
+    "intervention_sets": 4
+  },
+  "interventions": {
+    "inspect": {
+      "kind": "information",
+      "cost": 1,
+      "semantics": "Query the restarted configuration service.",
+      "precondition": "Config v2 reads both schemas.",
+      "effect": "Observe committed schema before selecting an executable.",
+      "applies": [
+        "before",
+        "after"
+      ]
+    }
+  },
+  "states": {
+    "before": {
+      "versions": {
+        "sensor": "2",
+        "controller": "2",
+        "config": "2"
+      },
+      "persistent": {
+        "schema": "1",
+        "threshold": "45000",
+        "deployment": "pending"
+      },
+      "observation": "lost",
+      "invariant": true
+    },
+    "before.seen": {
+      "versions": {
+        "sensor": "2",
+        "controller": "2",
+        "config": "2"
+      },
+      "persistent": {
+        "schema": "1",
+        "threshold": "45000",
+        "deployment": "pending"
+      },
+      "observation": "schema1",
+      "invariant": true
+    },
+    "before.legacy": {
+      "versions": {
+        "sensor": "2",
+        "controller": "2",
+        "config": "1"
+      },
+      "persistent": {
+        "schema": "1",
+        "threshold": "45000",
+        "deployment": "paired"
+      },
+      "observation": "paired",
+      "invariant": true
+    },
+    "before.current": {
+      "versions": {
+        "sensor": "2",
+        "controller": "2",
+        "config": "2"
+      },
+      "persistent": {
+        "schema": "1",
+        "threshold": "45000",
+        "deployment": "unpaired"
+      },
+      "observation": "unpaired",
+      "invariant": true
+    },
+    "after": {
+      "versions": {
+        "sensor": "2",
+        "controller": "2",
+        "config": "2"
+      },
+      "persistent": {
+        "schema": "2",
+        "threshold": "45000",
+        "deployment": "pending"
+      },
+      "observation": "lost",
+      "invariant": true
+    },
+    "after.seen": {
+      "versions": {
+        "sensor": "2",
+        "controller": "2",
+        "config": "2"
+      },
+      "persistent": {
+        "schema": "2",
+        "threshold": "45000",
+        "deployment": "pending"
+      },
+      "observation": "schema2",
+      "invariant": true
+    },
+    "after.legacy": {
+      "versions": {
+        "sensor": "2",
+        "controller": "2",
+        "config": "1"
+      },
+      "persistent": {
+        "schema": "2",
+        "threshold": "45000",
+        "deployment": "unpaired"
+      },
+      "observation": "unpaired",
+      "invariant": true
+    },
+    "after.current": {
+      "versions": {
+        "sensor": "2",
+        "controller": "2",
+        "config": "2"
+      },
+      "persistent": {
+        "schema": "2",
+        "threshold": "45000",
+        "deployment": "paired"
+      },
+      "observation": "paired",
+      "invariant": true
+    }
+  },
+  "actions": {
+    "legacy": {
+      "requires": [],
+      "from": {
+        "before": [
+          {
+            "to": "before.legacy",
+            "check": "before.legacy",
+            "outcome": "normal"
+          }
+        ],
+        "before.seen": [
+          {
+            "to": "before.legacy",
+            "check": "before.inspect.finish",
+            "outcome": "normal"
+          }
+        ],
+        "after": [
+          {
+            "to": "after.legacy",
+            "check": "after.legacy",
+            "outcome": "normal"
+          }
+        ]
+      }
+    },
+    "current": {
+      "requires": [],
+      "from": {
+        "before": [
+          {
+            "to": "before.current",
+            "check": "before.current",
+            "outcome": "normal"
+          }
+        ],
+        "after": [
+          {
+            "to": "after.current",
+            "check": "after.current",
+            "outcome": "normal"
+          }
+        ],
+        "after.seen": [
+          {
+            "to": "after.current",
+            "check": "after.inspect.finish",
+            "outcome": "normal"
+          }
+        ]
+      }
+    },
+    "inspect": {
+      "requires": [
+        "inspect"
+      ],
+      "from": {
+        "before": [
+          {
+            "to": "before.seen",
+            "check": "before.inspect.observe",
+            "outcome": "normal"
+          }
+        ],
+        "after": [
+          {
+            "to": "after.seen",
+            "check": "after.inspect.observe",
+            "outcome": "normal"
+          }
+        ]
+      }
+    }
+  }
+}

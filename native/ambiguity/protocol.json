@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "counter-ack-loss",
+  "operation": "Add one to a single writer's counter, initially zero",
+  "goal": "After the restarted writer processes recovery, the counter must equal one",
+  "fault_budget": 1,
+  "boundaries": ["before", "after"],
+  "actions": ["retry", "skip", "diagnose", "receipt"],
+  "diagnose": "Inspect the persistent effect after reconnect and retry only if absent",
+  "receipt": "Install receipt semantics before the original request; effect and operation ID commit in one replaced record",
+  "observation": "IPC return and errno from the lost request, followed by service restart",
+  "scope": "A controlled process exit on a disposable QNX filesystem with one writer and one operation ID. No subsequent interruption."
+}

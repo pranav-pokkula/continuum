@@ -1,0 +1,8 @@
+{
+  "binary_sha256": {
+    "sqlite3": "d1c206c2f74720ed6ef2f9d48e08339ff138729d4a909f95e4aa5024101acda7"
+  },
+  "source_sha256": {
+    "native/sqlite_catalog/run.sh": "3c706537c31454aecb29db26a93ac656525d820eb3f6c13a4845a3c5bcd12b18"
+  }
+}

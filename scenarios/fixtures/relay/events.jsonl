@@ -1,0 +1,8 @@
+{"check": "legacy.health", "verdict": "PASS", "observed": "Fixture assumes: Legacy envelope is readable."}
+{"check": "relay.first", "verdict": "FAIL", "observed": "Fixture: consumer 1 rejects the v2 envelope."}
+{"check": "reader.first", "verdict": "PASS", "observed": "Fixture assumes: New reader accepts the old envelope."}
+{"check": "relay.send", "verdict": "PASS", "observed": "Fixture assumes: New reader acknowledges job 41."}
+{"check": "relay.acklost", "verdict": "PASS", "observed": "Fixture assumes: Relay retains unacknowledged envelope; consumer journal contains job 41."}
+{"check": "reader.retry", "verdict": "PASS", "observed": "Fixture assumes: Restart reads journal; repeated envelope is acknowledged exactly once."}
+{"check": "delivered.health", "verdict": "PASS", "observed": "Fixture assumes: Queue is empty; exactly one delivery is recorded."}
+{"check": "drained.health", "verdict": "PASS", "observed": "Fixture assumes: Queue is empty after retry and journal contains one delivery."}

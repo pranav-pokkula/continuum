@@ -1,0 +1,199 @@
+{
+  "format": 1,
+  "id": "mailbox",
+  "components": {
+    "ingress": [
+      "2"
+    ],
+    "archive": [
+      "1",
+      "2"
+    ],
+    "reader": [
+      "2"
+    ]
+  },
+  "initial": {
+    "open": "start.open",
+    "sealed": "start.sealed",
+    "indexed": "start.indexed"
+  },
+  "goal": {
+    "payload": "archived",
+    "index": "ready"
+  },
+  "invariant": "The last payload copy must remain readable.",
+  "fault_budget": 1,
+  "assumptions": [
+    "One interrupted file rotation; immutable item and no concurrent readers during repair.",
+    "Repair stage may return either of two declared outcomes; both must preserve a readable copy."
+  ],
+  "limits": {
+    "beliefs": 256,
+    "choices": 512,
+    "intervention_sets": 8
+  },
+  "interventions": {},
+  "states": {
+    "open": {
+      "versions": {
+        "ingress": "2",
+        "archive": "1",
+        "reader": "2"
+      },
+      "persistent": {
+        "payload": "spool",
+        "index": "stale",
+        "generation": "new"
+      },
+      "observation": "lag",
+      "invariant": true
+    },
+    "sealed": {
+      "versions": {
+        "ingress": "2",
+        "archive": "2",
+        "reader": "2"
+      },
+      "persistent": {
+        "payload": "archive",
+        "index": "stale",
+        "generation": "new"
+      },
+      "observation": "lag",
+      "invariant": true
+    },
+    "indexed": {
+      "versions": {
+        "ingress": "2",
+        "archive": "2",
+        "reader": "2"
+      },
+      "persistent": {
+        "payload": "archived",
+        "index": "ready",
+        "generation": "prior"
+      },
+      "observation": "current",
+      "invariant": true
+    },
+    "staged": {
+      "versions": {
+        "ingress": "2",
+        "archive": "2",
+        "reader": "2"
+      },
+      "persistent": {
+        "payload": "stage",
+        "index": "stale",
+        "generation": "new"
+      },
+      "observation": "staged",
+      "invariant": true
+    },
+    "copied": {
+      "versions": {
+        "ingress": "2",
+        "archive": "2",
+        "reader": "2"
+      },
+      "persistent": {
+        "payload": "archive",
+        "index": "pending",
+        "generation": "new"
+      },
+      "observation": "copy_done",
+      "invariant": true
+    },
+    "cold": {
+      "versions": {
+        "ingress": "2",
+        "archive": "2",
+        "reader": "2"
+      },
+      "persistent": {
+        "payload": "archive",
+        "index": "offline",
+        "generation": "new"
+      },
+      "observation": "index_offline",
+      "invariant": true
+    },
+    "done": {
+      "versions": {
+        "ingress": "2",
+        "archive": "2",
+        "reader": "2"
+      },
+      "persistent": {
+        "payload": "archived",
+        "index": "ready",
+        "generation": "new"
+      },
+      "observation": "current",
+      "invariant": true
+    }
+  },
+  "actions": {
+    "stage-copy": {
+      "requires": [],
+      "from": {
+        "open": [
+          {
+            "to": "staged",
+            "check": "open.copy",
+            "outcome": "completed"
+          }
+        ],
+        "sealed": [
+          {
+            "to": "staged",
+            "check": "sealed.copy",
+            "outcome": "completed"
+          }
+        ]
+      }
+    },
+    "publish": {
+      "requires": [],
+      "from": {
+        "staged": [
+          {
+            "to": "copied",
+            "check": "publish.normal",
+            "outcome": "normal"
+          },
+          {
+            "to": "cold",
+            "check": "publish.offline",
+            "outcome": "offline"
+          }
+        ]
+      }
+    },
+    "reopen-index": {
+      "requires": [],
+      "from": {
+        "cold": [
+          {
+            "to": "copied",
+            "check": "cold.reopen",
+            "outcome": "completed"
+          }
+        ]
+      }
+    },
+    "index": {
+      "requires": [],
+      "from": {
+        "copied": [
+          {
+            "to": "done",
+            "check": "index.ready",
+            "outcome": "completed"
+          }
+        ]
+      }
+    }
+  }
+}

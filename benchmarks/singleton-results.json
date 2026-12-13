@@ -1,0 +1,752 @@
+{
+  "industrial": {
+    "comparisons": 211,
+    "release_then_belief": {
+      "PASS / PASS": 21,
+      "INCONCLUSIVE / INCONCLUSIVE": 50,
+      "FAIL / FAIL": 72,
+      "FAIL / INCONCLUSIVE": 68
+    },
+    "discrepancies": [
+      {
+        "changes": {
+          "config.snapshot": "UNKNOWN",
+          "desired.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "config.snapshot": "UNKNOWN",
+          "protected_migrate.interrupt": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "config.snapshot": "UNKNOWN",
+          "protected_migrate.normal": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "config.snapshot": "UNKNOWN",
+          "restore.protected": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "config.snapshot": "UNKNOWN",
+          "restored.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "config.upgrade": "UNKNOWN",
+          "config.snapshot": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "config.upgrade": "UNKNOWN",
+          "desired.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "config.upgrade": "UNKNOWN",
+          "protected_migrate.interrupt": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "config.upgrade": "UNKNOWN",
+          "protected_migrate.normal": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "config.upgrade": "UNKNOWN",
+          "restore.protected": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "config.upgrade": "UNKNOWN",
+          "restored.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "controller.upgrade": "UNKNOWN",
+          "config.snapshot": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "controller.upgrade": "UNKNOWN",
+          "config.upgrade": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "controller.upgrade": "UNKNOWN",
+          "desired.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "controller.upgrade": "UNKNOWN",
+          "protected_migrate.interrupt": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "controller.upgrade": "UNKNOWN",
+          "protected_migrate.normal": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "controller.upgrade": "UNKNOWN",
+          "restore.protected": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "controller.upgrade": "UNKNOWN",
+          "restored.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "controller.upgrade": "UNKNOWN",
+          "sensor.upgrade": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "desired.health": "UNKNOWN",
+          "config.snapshot": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "desired.health": "UNKNOWN",
+          "protected_migrate.interrupt": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "desired.health": "UNKNOWN",
+          "protected_migrate.normal": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "desired.health": "UNKNOWN",
+          "restore.protected": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "desired.health": "UNKNOWN",
+          "restored.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "initial.health": "UNKNOWN",
+          "config.snapshot": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "initial.health": "UNKNOWN",
+          "config.upgrade": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "initial.health": "UNKNOWN",
+          "controller.upgrade": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "initial.health": "UNKNOWN",
+          "desired.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "initial.health": "UNKNOWN",
+          "protected_migrate.interrupt": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "initial.health": "UNKNOWN",
+          "protected_migrate.normal": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "initial.health": "UNKNOWN",
+          "restore.protected": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "initial.health": "UNKNOWN",
+          "restored.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "initial.health": "UNKNOWN",
+          "sensor.upgrade": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "migrate.interrupt": "UNKNOWN",
+          "config.snapshot": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "migrate.interrupt": "UNKNOWN",
+          "protected_migrate.interrupt": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "migrate.interrupt": "UNKNOWN",
+          "protected_migrate.normal": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "migrate.interrupt": "UNKNOWN",
+          "restore.protected": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "migrate.interrupt": "UNKNOWN",
+          "restored.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "migrate.normal": "UNKNOWN",
+          "config.snapshot": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "migrate.normal": "UNKNOWN",
+          "protected_migrate.interrupt": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "migrate.normal": "UNKNOWN",
+          "protected_migrate.normal": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "migrate.normal": "UNKNOWN",
+          "restore.protected": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "migrate.normal": "UNKNOWN",
+          "restored.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "protected_migrate.interrupt": "UNKNOWN",
+          "restore.protected": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "protected_migrate.interrupt": "UNKNOWN",
+          "restored.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "protected_migrate.normal": "UNKNOWN",
+          "restore.protected": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "protected_migrate.normal": "UNKNOWN",
+          "restored.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "rollback.exposed": "UNKNOWN",
+          "config.snapshot": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "rollback.exposed": "UNKNOWN",
+          "protected_migrate.interrupt": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "rollback.exposed": "UNKNOWN",
+          "protected_migrate.normal": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "rollback.exposed": "UNKNOWN",
+          "restore.protected": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "rollback.exposed": "UNKNOWN",
+          "restored.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "sensor.early_upgrade": "UNKNOWN",
+          "config.snapshot": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "sensor.early_upgrade": "UNKNOWN",
+          "config.upgrade": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "sensor.early_upgrade": "UNKNOWN",
+          "controller.upgrade": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "sensor.early_upgrade": "UNKNOWN",
+          "desired.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "sensor.early_upgrade": "UNKNOWN",
+          "protected_migrate.interrupt": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "sensor.early_upgrade": "UNKNOWN",
+          "protected_migrate.normal": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "sensor.early_upgrade": "UNKNOWN",
+          "restore.protected": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "sensor.early_upgrade": "UNKNOWN",
+          "restored.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "sensor.early_upgrade": "UNKNOWN",
+          "sensor.upgrade": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "sensor.upgrade": "UNKNOWN",
+          "config.snapshot": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "sensor.upgrade": "UNKNOWN",
+          "config.upgrade": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "sensor.upgrade": "UNKNOWN",
+          "desired.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "sensor.upgrade": "UNKNOWN",
+          "protected_migrate.interrupt": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "sensor.upgrade": "UNKNOWN",
+          "protected_migrate.normal": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "sensor.upgrade": "UNKNOWN",
+          "restore.protected": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "sensor.upgrade": "UNKNOWN",
+          "restored.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      }
+    ]
+  },
+  "relay": {
+    "comparisons": 73,
+    "release_then_belief": {
+      "PASS / PASS": 3,
+      "INCONCLUSIVE / INCONCLUSIVE": 14,
+      "FAIL / FAIL": 33,
+      "FAIL / INCONCLUSIVE": 23
+    },
+    "discrepancies": [
+      {
+        "changes": {
+          "delivered.health": "UNKNOWN",
+          "drained.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "delivered.health": "UNKNOWN",
+          "reader.retry": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "legacy.health": "UNKNOWN",
+          "delivered.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "legacy.health": "UNKNOWN",
+          "drained.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "legacy.health": "UNKNOWN",
+          "reader.first": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "legacy.health": "UNKNOWN",
+          "reader.retry": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "legacy.health": "UNKNOWN",
+          "relay.acklost": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "legacy.health": "UNKNOWN",
+          "relay.send": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "reader.first": "UNKNOWN",
+          "delivered.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "reader.first": "UNKNOWN",
+          "drained.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "reader.first": "UNKNOWN",
+          "reader.retry": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "reader.first": "UNKNOWN",
+          "relay.acklost": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "reader.first": "UNKNOWN",
+          "relay.send": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "relay.acklost": "UNKNOWN",
+          "drained.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "relay.acklost": "UNKNOWN",
+          "reader.retry": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "relay.first": "UNKNOWN",
+          "delivered.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "relay.first": "UNKNOWN",
+          "drained.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "relay.first": "UNKNOWN",
+          "reader.first": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "relay.first": "UNKNOWN",
+          "reader.retry": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "relay.first": "UNKNOWN",
+          "relay.acklost": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "relay.first": "UNKNOWN",
+          "relay.send": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "relay.send": "UNKNOWN",
+          "drained.health": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      },
+      {
+        "changes": {
+          "relay.send": "UNKNOWN",
+          "reader.retry": "FAIL"
+        },
+        "release": "FAIL",
+        "belief": "INCONCLUSIVE"
+      }
+    ]
+  }
+}

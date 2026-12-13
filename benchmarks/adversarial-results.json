@@ -1,0 +1,127 @@
+{
+  "oracle": {
+    "evaluated": 324,
+    "mismatches": 0,
+    "first_difference": null
+  },
+  "baseline": {
+    "oracle_mismatches": 0,
+    "failed_mailbox_branch": "FAIL",
+    "native_blind_recovery": "FAIL"
+  },
+  "planner_code_mutations": [
+    {
+      "id": "unknown-as-success",
+      "changed_source": "engine/challenges/planner.py",
+      "result": "detected",
+      "observed": {
+        "oracle_mismatches": 156,
+        "failed_mailbox_branch": "FAIL",
+        "native_blind_recovery": "FAIL"
+      }
+    },
+    {
+      "id": "ignore-negative-contract",
+      "changed_source": "engine/challenges/planner.py",
+      "result": "detected",
+      "observed": {
+        "oracle_mismatches": 166,
+        "failed_mailbox_branch": "PASS",
+        "native_blind_recovery": "FAIL"
+      }
+    },
+    {
+      "id": "collapse-hidden-histories",
+      "changed_source": "engine/challenges/planner.py",
+      "result": "detected",
+      "observed": {
+        "oracle_mismatches": 58,
+        "failed_mailbox_branch": "FAIL",
+        "native_blind_recovery": "PASS"
+      }
+    },
+    {
+      "id": "ignore-intervention-precondition",
+      "changed_source": "engine/challenges/planner.py",
+      "result": "detected",
+      "observed": {
+        "oracle_mismatches": 232,
+        "failed_mailbox_branch": "FAIL",
+        "native_blind_recovery": "PASS"
+      }
+    },
+    {
+      "id": "omit-secondary-outcomes",
+      "changed_source": "engine/challenges/planner.py",
+      "result": "detected",
+      "observed": {
+        "oracle_mismatches": 0,
+        "failed_mailbox_branch": "PASS",
+        "native_blind_recovery": "FAIL"
+      }
+    }
+  ],
+  "malformed_or_unrelated_certificates": [
+    {
+      "id": "omit-outcome",
+      "result": "REJECTED",
+      "diagnostic": "missing, altered or reordered required outcome proof"
+    },
+    {
+      "id": "unknown-contract",
+      "result": "REJECTED",
+      "diagnostic": "missing, altered or reordered required outcome proof"
+    },
+    {
+      "id": "persistent-identity",
+      "result": "REJECTED",
+      "diagnostic": "persistent state identity mismatch"
+    },
+    {
+      "id": "collapse-histories",
+      "result": "REJECTED",
+      "diagnostic": "hidden states collapsed at after+before"
+    },
+    {
+      "id": "lost-reply-means-zero",
+      "result": "REJECTED",
+      "diagnostic": "wrong initial observation partition"
+    },
+    {
+      "id": "unknown-action",
+      "result": "REJECTED",
+      "diagnostic": "unjustified terminal or unsupported action"
+    },
+    {
+      "id": "no-progress",
+      "result": "REJECTED",
+      "diagnostic": "progress fails at seen_applied"
+    },
+    {
+      "id": "other-acquisition",
+      "result": "REJECTED",
+      "diagnostic": "wrong certificate experiment"
+    },
+    {
+      "id": "artifact-digest",
+      "result": "REJECTED",
+      "diagnostic": "wrong certificate binary_sha256"
+    },
+    {
+      "id": "omit-diagnosis",
+      "result": "REJECTED",
+      "diagnostic": "incorrect observation update or omitted branch"
+    },
+    {
+      "id": "incorrect-terminal",
+      "result": "REJECTED",
+      "diagnostic": "unjustified terminal or unsupported action"
+    },
+    {
+      "id": "unsupported-intervention",
+      "result": "REJECTED",
+      "diagnostic": "missing intervention"
+    }
+  ],
+  "scope": "Four action contracts, two histories, two observation partitions, with or without a conclusive diagnostic. 3^4 \u00d7 2 \u00d7 2 truth tables. The mailbox regression additionally exercises a required environmental branch. Production mutations run as separate Python processes using disposable source copies."
+}

@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "challenge-fixture-mailbox",
+  "classification": "synthetic_fixture",
+  "scenario": "mailbox",
+  "scenario_sha256": "ce2095ce5a2a86fa4acf89ac1e661d267b972ae8e3151fcc07da3cff21e73b98",
+  "complete": true,
+  "environment": {
+    "source": "authored finite-model fixture"
+  },
+  "binary_sha256": {},
+  "reproduce": "python3 -m engine.challenges analyze challenges/mailbox.json --bundle challenges/fixtures/mailbox"
+}

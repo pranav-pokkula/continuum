@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "run-58e7c61f21b349e1b435928693a525b2",
+  "scenario": "industrial",
+  "scenario_sha256": "4d2b1fe3af8dd6f32f82cb3fa1891e2280d0cbb81476314417e73e178201433c",
+  "classification": "actual_native_qnx",
+  "environment": {
+    "suite": "all",
+    "adapter": "scripts/qnx.py",
+    "snapshot": true,
+    "target": "QNX 8.0.0 x86_64",
+    "compiler": "QNX qcc GCC 12.2.0 gcc_ntox86_64",
+    "runner_exit": 0
+  },
+  "binary_sha256": {
+    "continuum-runner": "de87e09b8f4b2e6f35faa529b094227e53ec829116ef6c98bf2ceec1b9cd9b23",
+    "sensor-v1": "4415b82801a7f7e192ecbe8fc58c4cc153b8477678b49b9c5336c3046027cfd6",
+    "sensor-v2": "45bc1722397ce1e78963e303d7797c921d2b3b29eb701be89b25b00368a63370",
+    "controller-v1": "55e2e3f4f496efd4158dc1f738981a8496d8f5f20927b24d14ee6a26959eb95b",
+    "controller-v2": "55340f22d12b8a330339b6bbe2b3be798de8b9b4180b574d90a519bf96999b58",
+    "config-v1": "ee2386b1eae1a70703dd09f70dc66b2d55a1e0ab529d5b28620f55c7ab1e08b4",
+    "config-v2": "6a5111cb691ff93a0c37296efb6b5a6b5d5715b3ec51534a66bf7e17b0e9407c"
+  },
+  "complete": true,
+  "reproduce": "python3 scripts/qnx.py run --output .continuum/runs/new-attempt"
+}

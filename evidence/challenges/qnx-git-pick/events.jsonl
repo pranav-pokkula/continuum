@@ -1,0 +1,2 @@
+{"check":"pick.conflict","observed":"unmerged","verdict":"PASS","status":1,"stages":3,"head":"30c6f812a6f0e2156e2c7f70e04bb82843eb9f5f","proposal":"ef75f66f7e41b26a555646a50cd63ca10bbf35d6"}
+{"check":"pick.abort","observed":"restored","verdict":"PASS","setting":"local","head":"30c6f812a6f0e2156e2c7f70e04bb82843eb9f5f","status":"clean","pending":false}

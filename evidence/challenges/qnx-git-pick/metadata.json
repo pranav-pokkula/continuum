@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "id": "pick-d6d9a21119d24eac98c71a654b981f22",
+  "classification": "actual_native_qnx",
+  "scenario": "git-pick",
+  "scenario_sha256": "ee34679f3c8bb775ccf56b85a7fa3294d5828e21bb5672b903171a5f426de62d",
+  "binary_sha256": {
+    "git": "9a9e797a4f0e08160f4cdb8788c5280467737495c91bec55d5a19e684369aa3d"
+  },
+  "complete": true,
+  "environment": {
+    "target": "QNX 8.0.0 x86_64",
+    "compiler": "Preinstalled executable, compiler unknown"
+  },
+  "reproduce": "python3 scripts/git_pick.py --output .continuum/new-git-run"
+}

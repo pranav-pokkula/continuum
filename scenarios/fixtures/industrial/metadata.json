@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "classification": "synthetic_fixture",
+  "complete": true,
+  "scenario": "industrial",
+  "scenario_sha256": "4d2b1fe3af8dd6f32f82cb3fa1891e2280d0cbb81476314417e73e178201433c",
+  "id": "fixture-industrial-v1",
+  "environment": {
+    "source": "authored finite graph regression fixture"
+  },
+  "binary_sha256": {},
+  "reproduce": "python3 -m engine plan scenarios/examples/industrial.json --bundle scenarios/fixtures/industrial"
+}

@@ -1,0 +1,195 @@
+{
+  "format": "continuum.release-certificate.v1",
+  "model_sha256": "4d2b1fe3af8dd6f32f82cb3fa1891e2280d0cbb81476314417e73e178201433c",
+  "experiment": "run-146fb634a70a413eb51df2297c640cc5",
+  "evidence_class": "actual_native_qnx",
+  "manifest_sha256": "b8adbad15beceb5fb033f4191d2e87f83d2ccba5aae04cd2e42f191967c2c149",
+  "binary_sha256": {
+    "continuum-runner": "de87e09b8f4b2e6f35faa529b094227e53ec829116ef6c98bf2ceec1b9cd9b23",
+    "sensor-v1": "4415b82801a7f7e192ecbe8fc58c4cc153b8477678b49b9c5336c3046027cfd6",
+    "sensor-v2": "45bc1722397ce1e78963e303d7797c921d2b3b29eb701be89b25b00368a63370",
+    "controller-v1": "55e2e3f4f496efd4158dc1f738981a8496d8f5f20927b24d14ee6a26959eb95b",
+    "controller-v2": "55340f22d12b8a330339b6bbe2b3be798de8b9b4180b574d90a519bf96999b58",
+    "config-v1": "ee2386b1eae1a70703dd09f70dc66b2d55a1e0ab529d5b28620f55c7ab1e08b4",
+    "config-v2": "6a5111cb691ff93a0c37296efb6b5a6b5d5715b3ec51534a66bf7e17b0e9407c"
+  },
+  "initial": "initial",
+  "desired": "desired",
+  "approved_recovery": [
+    "restored"
+  ],
+  "fault_budget": 1,
+  "assumptions": [
+    "One modeled interruption at the post-commit migration checkpoint.",
+    "An interruption may terminate at the approved 221 release with the original threshold restored.",
+    "During an interrupted update the allowed responses are rollback or snapshot restoration. Forward restart is outside this experiment.",
+    "Other upgrade actions have only their declared normal outcomes; arbitrary power loss and repeated faults are outside the model."
+  ],
+  "scope": "Bounded release model with the supplied evidence and declared faults; no physical safety, model completeness or authenticity guarantee.",
+  "nodes": {
+    "config_ready": {
+      "state_sha256": "dc4a76813583af8f84099037d0f3f6cb6342bc3bb5b7b1bdbd6f4261b4e3d4fa",
+      "rank": 3,
+      "action": "take-snapshot",
+      "branches": {
+        "normal": {
+          "to": "snapshot_ready",
+          "observation": {
+            "check": "config.snapshot",
+            "verdict": "PASS",
+            "lines": [
+              26,
+              33
+            ]
+          }
+        }
+      },
+      "health": null
+    },
+    "controller_ready": {
+      "state_sha256": "db3d1a9d5ee0245de93f20170cc0d00ed92f2049dedca597046e627c44516911",
+      "rank": 5,
+      "action": "upgrade-sensor",
+      "branches": {
+        "normal": {
+          "to": "sensor_ready",
+          "observation": {
+            "check": "sensor.upgrade",
+            "verdict": "PASS",
+            "lines": [
+              12,
+              18,
+              24,
+              31
+            ]
+          }
+        }
+      },
+      "health": null
+    },
+    "desired": {
+      "state_sha256": "eb58b201b851f115955fa8239777324aac4848f426455f13cc354ec73fcac7ef",
+      "rank": 0,
+      "action": null,
+      "branches": {},
+      "health": {
+        "check": "desired.health",
+        "verdict": "PASS",
+        "lines": [
+          15,
+          28
+        ]
+      }
+    },
+    "initial": {
+      "state_sha256": "7c361c0a632c3a2409601a78b317ac82bbae75fdfce5327bf8bfe25265d572b1",
+      "rank": 6,
+      "action": "upgrade-controller",
+      "branches": {
+        "normal": {
+          "to": "controller_ready",
+          "observation": {
+            "check": "controller.upgrade",
+            "verdict": "PASS",
+            "lines": [
+              11,
+              17,
+              23,
+              30
+            ]
+          }
+        }
+      },
+      "health": {
+        "check": "initial.health",
+        "verdict": "PASS",
+        "lines": [
+          10,
+          16,
+          22,
+          29
+        ]
+      }
+    },
+    "protected": {
+      "state_sha256": "9bb6c51c30047eea71f94f89053c6029279748f4095b4ffa91febb470d40cee8",
+      "rank": 1,
+      "action": "restore-and-rollback",
+      "branches": {
+        "normal": {
+          "to": "restored",
+          "observation": {
+            "check": "restore.protected",
+            "verdict": "PASS",
+            "lines": [
+              36
+            ]
+          }
+        }
+      },
+      "health": null
+    },
+    "restored": {
+      "state_sha256": "99ff9caa3123ae5301768afd829679c35f9f13a3742e4b9cbe3efaabc1f3d8e7",
+      "rank": 0,
+      "action": null,
+      "branches": {},
+      "health": {
+        "check": "restored.health",
+        "verdict": "PASS",
+        "lines": [
+          37
+        ]
+      }
+    },
+    "sensor_ready": {
+      "state_sha256": "5c7da49c4840011ef74f67c9d62fe98b3b8239326164be31f7aba5a084843bdb",
+      "rank": 4,
+      "action": "upgrade-config",
+      "branches": {
+        "normal": {
+          "to": "config_ready",
+          "observation": {
+            "check": "config.upgrade",
+            "verdict": "PASS",
+            "lines": [
+              13,
+              19,
+              25,
+              32
+            ]
+          }
+        }
+      },
+      "health": null
+    },
+    "snapshot_ready": {
+      "state_sha256": "3026427f9c83c8e1dde2660fc9a437761cca55973506221b86cce0c849976854",
+      "rank": 2,
+      "action": "migrate",
+      "branches": {
+        "normal": {
+          "to": "desired",
+          "observation": {
+            "check": "protected_migrate.normal",
+            "verdict": "PASS",
+            "lines": [
+              27
+            ]
+          }
+        },
+        "after_commit": {
+          "to": "protected",
+          "observation": {
+            "check": "protected_migrate.interrupt",
+            "verdict": "PASS",
+            "lines": [
+              34
+            ]
+          }
+        }
+      },
+      "health": null
+    }
+  }
+}

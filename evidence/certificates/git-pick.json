@@ -1,0 +1,76 @@
+{
+  "format": "continuum.belief-certificate.v1",
+  "model_sha256": "ee34679f3c8bb775ccf56b85a7fa3294d5828e21bb5672b903171a5f426de62d",
+  "model_id": "git-pick",
+  "classification": "actual_native_qnx",
+  "experiment": "pick-d6d9a21119d24eac98c71a654b981f22",
+  "binary_sha256": {
+    "git": "9a9e797a4f0e08160f4cdb8788c5280467737495c91bec55d5a19e684369aa3d"
+  },
+  "manifest_sha256": "94475cc8907b41cc65aee46c7a66ae77d6a0056606cd2f6e05b8ec93fd03a9bd",
+  "evidence_sha256": "94e7fe341abfad10b4cc3f65516a1643f10e81acd6ac55c7b505d57aafa7be00",
+  "enabled": [],
+  "fault_budget": 1,
+  "goal": {
+    "deployment": "restored"
+  },
+  "invariant": "Retain the deployed commit throughout the conflicted single-commit cherry-pick and abort.",
+  "assumptions": [
+    "A merge conflict pauses a single cherry-pick on a disposable repository with an initially clean index.",
+    "No concurrent writer or second interruption during abort."
+  ],
+  "scope": "Bounded recovery relative to this supplied challenge and acquisition; no physical safety, completeness, authenticity or certification guarantee.",
+  "initial": {
+    "unmerged": [
+      "conflict"
+    ]
+  },
+  "initial_proofs": {
+    "conflict": {
+      "check": "pick.conflict",
+      "verdict": "PASS",
+      "lines": [
+        1
+      ]
+    }
+  },
+  "nodes": {
+    "conflict": {
+      "members": [
+        "conflict"
+      ],
+      "rank": 1,
+      "action": "abort",
+      "branches": {
+        "clean": "restored"
+      },
+      "proof": [
+        {
+          "source": "conflict",
+          "outcome": "normal",
+          "to": "restored",
+          "check": "pick.abort",
+          "verdict": "PASS",
+          "lines": [
+            2
+          ]
+        }
+      ],
+      "identities": {
+        "conflict": "637d871660e514c10faf3b6d2a87f2f31296591da3c8687a107f3c9d2a5e0839"
+      }
+    },
+    "restored": {
+      "members": [
+        "restored"
+      ],
+      "rank": 0,
+      "action": null,
+      "branches": {},
+      "proof": [],
+      "identities": {
+        "restored": "a1769c1518de50af2c275ad99b0e48894e3982936bbc3d83f170236e276822a9"
+      }
+    }
+  }
+}

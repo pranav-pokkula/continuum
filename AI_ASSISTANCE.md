@@ -1,0 +1,9 @@
+# Authorship and assistance
+
+The owner supplied the product directive, architecture, goals, evaluation requirements and an existing licensed QNX environment. The owner reports having independently installed the SDK, booted QEMU and run an earlier Hello World. Codex generated substantial code, tests, technical documentation and submission drafts, ran available verification and maintained the local workspace. The intended release decisions come from deterministic code and evidence files. No LLM participates in a verdict.
+
+The owner must review the source and claims, understand the recovery model and confirm rights before publication. Owner review and organizer approval remain pending. The rules address original work, ownership and third-party technical assistance; extensive AI assistance is a point for the owner to clarify in writing. [Official rules, intellectual property and technical assistance](https://qnx.devpost.com/rules)
+
+For the unified mission, the owner supplied the research and competition brief, selected Apache-2.0, verified new-boot host fingerprints and authenticated the guest privately. The assistant implemented the counter harness, belief planner, verifier, workstation integration and evaluation scripts. It operated the experiments and assembled the film, tutorial and private review drafts. Personal completion of the owner exercises and external feedback have not been recorded.
+
+For the final edition the assistant implemented the Release Passport, CI integration and SQLite workload, operated the authorized guest acquisition, assembled the caption-led film and drafted the revised review materials. The SQLite engine was independently authored. The workload and its expected outcomes were project-authored. The checker is an independent code path within this project. No independent human execution, endorsement or organizer clearance is claimed by the final edition.

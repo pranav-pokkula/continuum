@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "id": "counter-6994316916c847f4a1d472823eaf26d4",
+  "scenario": "counter-ack-loss",
+  "scenario_sha256": "a2e0cf810e4171fa67a800210911adb047ea5ac320723d96e70f3dc774a79696",
+  "classification": "actual_native_qnx",
+  "environment": {
+    "target": "QNX 8.0.0 x86_64",
+    "compiler": "QNX qcc GCC 12.2.0 gcc_ntox86_64",
+    "snapshot": true
+  },
+  "binary_sha256": {
+    "counter-lab": "d4d7204591ec84198bfee4ef3776eb46059deb4c27dcfa70835b3f500d2f0cb0"
+  },
+  "complete": true,
+  "reproduce": "python3 scripts/ambiguity.py run --output .continuum/new-counter-run"
+}

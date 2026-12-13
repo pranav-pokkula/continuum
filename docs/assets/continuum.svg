@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+<title id="title">CONTINUUM — Rehearse the way back</title>
+<desc id="desc">Dark teal release engineering banner. Two paths diverge after an interrupted operation and rejoin through verified recovery.</desc>
+<defs>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0v32" fill="none" stroke="#25423f" stroke-width="1"/></pattern>
+  <linearGradient id="back"><stop stop-color="#0b2424"/><stop offset="1" stop-color="#102e2d"/></linearGradient>
+</defs>
+<rect width="1200" height="380" fill="url(#back)"/>
+<rect x="747" width="453" height="380" fill="url(#grid)"/>
+<path d="M742 0v380" stroke="#4d6860"/>
+<path d="M66 80h47" stroke="#dbf571" stroke-width="4"/>
+<g fill="#ebf5e4" font-family="system-ui,sans-serif">
+  <text x="62" y="179" font-size="89" font-weight="750" letter-spacing="-5">CONTINUUM</text>
+  <text x="67" y="251" font-size="38" font-weight="600">Rehearse the way back.</text>
+  <text x="69" y="311" fill="#adcbc1" font-size="21">Evidence-backed recovery engineering for QNX releases</text>
+</g>
+<g fill="none" stroke-width="3">
+  <path d="M784 189h57l54-63h83l55 63h110" stroke="#dbf571"/>
+  <path d="M841 189l54 63h83l55-63" stroke="#8eb3a8" stroke-dasharray="7 7"/>
+  <circle cx="841" cy="189" r="9" fill="#0b2424" stroke="#dbf571"/>
+  <circle cx="1033" cy="189" r="9" fill="#0b2424" stroke="#dbf571"/>
+  <path d="M1106 174l15 15-15 15" stroke="#dbf571"/>
+</g>
+<g fill="#adcbc1" font-family="monospace" text-anchor="middle" font-size="16">
+  <text x="843" y="306">INTERRUPT</text>
+  <text x="1030" y="306">VERIFY</text>
+</g>
+</svg>

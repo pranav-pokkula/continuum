@@ -1,0 +1,268 @@
+{
+  "method_sha256": "aa79df309e9291fb7fafe262c07129371eb5a9a99c917d9da83c2c6ff405bcb5",
+  "classification": "implementer-authored synthetic recovery challenges",
+  "cases": [
+    {
+      "id": "counter-unobserved",
+      "expected_current": "FAIL",
+      "expected_catalog": "PASS",
+      "methods": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "D": "PASS",
+        "E": "FAIL",
+        "F": "PASS"
+      },
+      "blind_spot": true,
+      "explored_beliefs": 3,
+      "evaluated_choices": 2,
+      "candidate_sets": 4,
+      "selected": {
+        "enabled": [
+          "inspect"
+        ],
+        "cost": 1,
+        "verdict": "PASS",
+        "validation": "model_validated",
+        "used_interventions": [
+          "inspect"
+        ],
+        "status": "recoverable_after_diagnosis"
+      },
+      "certificate": "ACCEPTED"
+    },
+    {
+      "id": "counter-inspection",
+      "expected_current": "PASS",
+      "expected_catalog": "PASS",
+      "methods": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "F": "PASS"
+      },
+      "blind_spot": false,
+      "explored_beliefs": 6,
+      "evaluated_choices": 5,
+      "candidate_sets": 2,
+      "selected": {
+        "enabled": [
+          "inspect"
+        ],
+        "cost": 1,
+        "verdict": "PASS",
+        "validation": "model_validated",
+        "used_interventions": [
+          "inspect"
+        ],
+        "status": "recoverable_after_diagnosis"
+      },
+      "certificate": "ACCEPTED"
+    },
+    {
+      "id": "counter-receipts",
+      "expected_current": "PASS",
+      "expected_catalog": "PASS",
+      "methods": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "F": "PASS"
+      },
+      "blind_spot": false,
+      "explored_beliefs": 4,
+      "evaluated_choices": 3,
+      "candidate_sets": 2,
+      "selected": {
+        "enabled": [
+          "receipt"
+        ],
+        "cost": 2,
+        "verdict": "PASS",
+        "validation": "model_validated",
+        "used_interventions": [
+          "receipt"
+        ],
+        "status": "recoverable_with_common_intervention"
+      },
+      "certificate": "ACCEPTED"
+    },
+    {
+      "id": "counter-missing-initial",
+      "expected_current": "INCONCLUSIVE",
+      "expected_catalog": "INCONCLUSIVE",
+      "methods": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "D": "INCONCLUSIVE",
+        "E": "INCONCLUSIVE",
+        "F": "INCONCLUSIVE"
+      },
+      "blind_spot": false,
+      "explored_beliefs": 3,
+      "evaluated_choices": 2,
+      "candidate_sets": 4,
+      "selected": null,
+      "certificate": null
+    },
+    {
+      "id": "counter-unmeasured-inspect",
+      "expected_current": "INCONCLUSIVE",
+      "expected_catalog": "PASS",
+      "methods": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "D": "PASS",
+        "E": "INCONCLUSIVE",
+        "F": "PASS"
+      },
+      "blind_spot": false,
+      "explored_beliefs": 6,
+      "evaluated_choices": 5,
+      "candidate_sets": 2,
+      "selected": {
+        "enabled": [
+          "inspect",
+          "receipt"
+        ],
+        "cost": 3,
+        "verdict": "PASS",
+        "validation": "model_validated",
+        "used_interventions": [
+          "receipt"
+        ],
+        "status": "recoverable_with_common_intervention"
+      },
+      "certificate": "ACCEPTED"
+    },
+    {
+      "id": "counter-no-supported-fix",
+      "expected_current": "FAIL",
+      "expected_catalog": "FAIL",
+      "methods": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "D": "PASS",
+        "E": "FAIL",
+        "F": "FAIL"
+      },
+      "blind_spot": true,
+      "explored_beliefs": 3,
+      "evaluated_choices": 2,
+      "candidate_sets": 4,
+      "selected": null,
+      "certificate": null
+    },
+    {
+      "id": "mailbox-fanout",
+      "expected_current": "PASS",
+      "expected_catalog": "PASS",
+      "methods": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "F": "PASS"
+      },
+      "blind_spot": false,
+      "explored_beliefs": 6,
+      "evaluated_choices": 4,
+      "candidate_sets": 1,
+      "selected": {
+        "enabled": [],
+        "cost": 0,
+        "verdict": "PASS",
+        "validation": "model_validated",
+        "used_interventions": [],
+        "status": "recoverable_with_current_observations"
+      },
+      "certificate": "ACCEPTED"
+    },
+    {
+      "id": "mailbox-unmeasured-reopen",
+      "expected_current": "INCONCLUSIVE",
+      "expected_catalog": "INCONCLUSIVE",
+      "methods": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "D": "INCONCLUSIVE",
+        "E": "INCONCLUSIVE",
+        "F": "INCONCLUSIVE"
+      },
+      "blind_spot": false,
+      "explored_beliefs": 6,
+      "evaluated_choices": 4,
+      "candidate_sets": 1,
+      "selected": null,
+      "certificate": null
+    },
+    {
+      "id": "mailbox-failed-reopen",
+      "expected_current": "FAIL",
+      "expected_catalog": "FAIL",
+      "methods": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "D": "FAIL",
+        "E": "FAIL",
+        "F": "FAIL"
+      },
+      "blind_spot": false,
+      "explored_beliefs": 6,
+      "evaluated_choices": 4,
+      "candidate_sets": 1,
+      "selected": null,
+      "certificate": null
+    }
+  ],
+  "counts": {
+    "A": {
+      "matched": 3,
+      "false_approval": 3,
+      "false_rejection": 0,
+      "conclusive_on_unknown": 3
+    },
+    "B": {
+      "matched": 3,
+      "false_approval": 3,
+      "false_rejection": 0,
+      "conclusive_on_unknown": 3
+    },
+    "C": {
+      "matched": 3,
+      "false_approval": 3,
+      "false_rejection": 0,
+      "conclusive_on_unknown": 3
+    },
+    "D": {
+      "matched": 6,
+      "false_approval": 2,
+      "false_rejection": 0,
+      "conclusive_on_unknown": 1
+    },
+    "E": {
+      "matched": 9,
+      "false_approval": 0,
+      "false_rejection": 0,
+      "conclusive_on_unknown": 0
+    },
+    "F": {
+      "matched": 9,
+      "false_approval": 0,
+      "false_rejection": 0,
+      "conclusive_on_unknown": 0
+    }
+  },
+  "limitations": "These cases are authored and known, including expectations. A and C are nominal probe proxies, B tests declared dependency order. No independent adoption, latency benefit, held-out accuracy or safety population is inferred. The original complementary 20-case release benchmark keeps its separate denominator."
+}

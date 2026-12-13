@@ -1,0 +1,49 @@
+name: Recorded recovery verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Engine regressions and frozen model results
+        run: |
+          python3 -m unittest discover -s tests
+          python3 -m engine evaluate --json | diff -u scenarios/evaluation/results.json -
+          python3 benchmarks/adversarial.py | diff -u benchmarks/adversarial-results.json -
+          python3 benchmarks/singleton.py | diff -u benchmarks/singleton-results.json -
+      - name: Host application and persistence mutations
+        run: |
+          sh native/tests/host-state.sh
+          python3 native/ambiguity/tests/mutate.py | diff -u native/ambiguity/tests/mutation-final.json -
+          python3 scripts/host_rehearsal.py --output "$RUNNER_TEMP/host-rehearsal"
+          python3 -m engine plan scenarios/examples/industrial.json --bundle "$RUNNER_TEMP/host-rehearsal"
+      - name: Five recorded gates and expected blocked promotions
+        run: sh scripts/check_recorded_release.sh
+      - name: API regressions
+        run: |
+          python3 -m pip install -r backend/requirements-dev.txt
+          python3 -m pytest -q backend/tests
+      - name: Build and exercise static and loopback browser views
+        run: |
+          npm --prefix frontend ci
+          npm --prefix frontend run build
+          npm --prefix frontend exec -- playwright install --with-deps chromium
+          npm --prefix frontend test
+      - name: Export read-only workstation
+        run: python3 scripts/export_explorer.py --out build/review-workstation
+      - uses: actions/upload-artifact@v4
+        with:
+          name: read-only-workstation
+          path: build/review-workstation/
+          if-no-files-found: error

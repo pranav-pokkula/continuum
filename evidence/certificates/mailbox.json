@@ -1,0 +1,203 @@
+{
+  "format": "continuum.belief-certificate.v1",
+  "model_sha256": "ce2095ce5a2a86fa4acf89ac1e661d267b972ae8e3151fcc07da3cff21e73b98",
+  "model_id": "mailbox",
+  "classification": "synthetic_fixture",
+  "experiment": "challenge-fixture-mailbox",
+  "binary_sha256": {},
+  "manifest_sha256": "afa0352a1e787f2c0983703bbb9bc1c9b9ae103377dad9fe601bf330d0942503",
+  "evidence_sha256": "b535f68e8ecc4a4570603d5a6a8150fdaf997a08de7b7457c4aaafa31acff9af",
+  "enabled": [],
+  "fault_budget": 1,
+  "goal": {
+    "payload": "archived",
+    "index": "ready"
+  },
+  "invariant": "The last payload copy must remain readable.",
+  "assumptions": [
+    "One interrupted file rotation; immutable item and no concurrent readers during repair.",
+    "Repair stage may return either of two declared outcomes; both must preserve a readable copy."
+  ],
+  "scope": "Bounded recovery relative to this supplied challenge and acquisition; no physical safety, completeness, authenticity or certification guarantee.",
+  "initial": {
+    "current": [
+      "indexed"
+    ],
+    "lag": [
+      "open",
+      "sealed"
+    ]
+  },
+  "initial_proofs": {
+    "indexed": {
+      "check": "start.indexed",
+      "verdict": "PASS",
+      "lines": [
+        7
+      ]
+    },
+    "open": {
+      "check": "start.open",
+      "verdict": "PASS",
+      "lines": [
+        8
+      ]
+    },
+    "sealed": {
+      "check": "start.sealed",
+      "verdict": "PASS",
+      "lines": [
+        9
+      ]
+    }
+  },
+  "nodes": {
+    "open+sealed": {
+      "members": [
+        "open",
+        "sealed"
+      ],
+      "rank": 4,
+      "action": "stage-copy",
+      "branches": {
+        "staged": "staged"
+      },
+      "proof": [
+        {
+          "source": "open",
+          "outcome": "completed",
+          "to": "staged",
+          "check": "open.copy",
+          "verdict": "PASS",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "source": "sealed",
+          "outcome": "completed",
+          "to": "staged",
+          "check": "sealed.copy",
+          "verdict": "PASS",
+          "lines": [
+            6
+          ]
+        }
+      ],
+      "identities": {
+        "open": "936165f2ce00861e74f3734d82fec01f834ba98e4f0130d62194614a3b7a61ca",
+        "sealed": "7111b8a1b139885699279026810ed3c21b4763ce2c45a6b3c842bf04d44654a0"
+      }
+    },
+    "staged": {
+      "members": [
+        "staged"
+      ],
+      "rank": 3,
+      "action": "publish",
+      "branches": {
+        "copy_done": "copied",
+        "index_offline": "cold"
+      },
+      "proof": [
+        {
+          "source": "staged",
+          "outcome": "normal",
+          "to": "copied",
+          "check": "publish.normal",
+          "verdict": "PASS",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "source": "staged",
+          "outcome": "offline",
+          "to": "cold",
+          "check": "publish.offline",
+          "verdict": "PASS",
+          "lines": [
+            5
+          ]
+        }
+      ],
+      "identities": {
+        "staged": "b9f28f5939e3bc86516f5cc7206af41d1aed6592e7ae71c6fa761b2166ed95b7"
+      }
+    },
+    "cold": {
+      "members": [
+        "cold"
+      ],
+      "rank": 2,
+      "action": "reopen-index",
+      "branches": {
+        "copy_done": "copied"
+      },
+      "proof": [
+        {
+          "source": "cold",
+          "outcome": "completed",
+          "to": "copied",
+          "check": "cold.reopen",
+          "verdict": "PASS",
+          "lines": [
+            1
+          ]
+        }
+      ],
+      "identities": {
+        "cold": "ac884b380acfadef767b6bea13db525f0ed01ec3b6a31478fcfef9e6bb05e906"
+      }
+    },
+    "copied": {
+      "members": [
+        "copied"
+      ],
+      "rank": 1,
+      "action": "index",
+      "branches": {
+        "current": "done"
+      },
+      "proof": [
+        {
+          "source": "copied",
+          "outcome": "completed",
+          "to": "done",
+          "check": "index.ready",
+          "verdict": "PASS",
+          "lines": [
+            2
+          ]
+        }
+      ],
+      "identities": {
+        "copied": "a0519c7b519758b00f4a2eedec7746016b75f813ac3892fd2de05bf2f498f26b"
+      }
+    },
+    "done": {
+      "members": [
+        "done"
+      ],
+      "rank": 0,
+      "action": null,
+      "branches": {},
+      "proof": [],
+      "identities": {
+        "done": "5ba94022693903acd30fb397eef7638dee17473af640b27b8152338127e45203"
+      }
+    },
+    "indexed": {
+      "members": [
+        "indexed"
+      ],
+      "rank": 0,
+      "action": null,
+      "branches": {},
+      "proof": [],
+      "identities": {
+        "indexed": "9940bb05bfb95d24cda135f0470a24cac2fa98b2496f9a33c9ed3c9faddb459f"
+      }
+    }
+  }
+}

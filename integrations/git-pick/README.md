@@ -1,0 +1,7 @@
+# Frozen Git cherry-pick recovery experiment
+
+Use the installed QNX x86-64 Git 2.51.0 executable with SHA-256 9a9e797a4f0e08160f4cdb8788c5280467737495c91bec55d5a19e684369aa3d. The executable reports no associated source commit. Upstream reference code is the Git project's [2.51.0 sequencer](https://github.com/git/git/blob/v2.51.0/sequencer.c) and [COPYING](https://github.com/git/git/blob/v2.51.0/COPYING). The port and original build compiler are unknown. The experiment uses the installed program unmodified. Distribution contains the project's own script, model and observations.
+
+Two branches edit the same tracked line. Expected conflict exit 1, with three index stages, unchanged deployed HEAD and CHERRY_PICK_HEAD recording the proposed commit. Then a fresh Git process invokes cherry-pick --abort. Expect the original HEAD and file content, a clean index/worktree and no pending cherry-pick. A mismatch or infrastructure failure blocks approval. This exercises Git's own persistent sequencer and index recovery after a conflict. It does not inject a crash, simulate power loss or test concurrent writers. [Command semantics](https://git-scm.com/docs/git-cherry-pick)
+
+The upstream reference is licensed under GPL version 2 as described in COPYING. CONTINUUM invokes the preinstalled guest executable as a separate process. The author-selected Apache-2.0 license applies to the original experiment code. No Git source archive or prebuilt port is included.

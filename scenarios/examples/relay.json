@@ -1,0 +1,299 @@
+{
+  "id": "relay",
+  "title": "Store-and-forward message relay",
+  "assumptions": [
+    "Host-only model of a relay draining a single buffered envelope.",
+    "A dropped acknowledgment may be retried once. Duplicate delivery must preserve message identity.",
+    "Only the desired release is acceptable on the no-fault branch; a drained relay is approved after a fault."
+  ],
+  "services": {
+    "relay": {
+      "versions": {
+        "1": "relay1",
+        "2": "relay2"
+      },
+      "depends_on": [],
+      "role": "Persists envelopes for a disconnected link"
+    },
+    "consumer": {
+      "versions": {
+        "1": "reader1",
+        "2": "reader2"
+      },
+      "depends_on": [
+        "relay"
+      ],
+      "role": "Acknowledges delivered envelopes"
+    }
+  },
+  "initial": "legacy",
+  "desired": "delivered",
+  "approved_recovery": [
+    "drained"
+  ],
+  "states": {
+    "legacy": {
+      "versions": {
+        "relay": "1",
+        "consumer": "1"
+      },
+      "availability": {
+        "relay": "up",
+        "consumer": "up"
+      },
+      "communication": {
+        "ack": "pending"
+      },
+      "persistent": {
+        "queue": "legacy:job41",
+        "sequence": "41"
+      },
+      "workload": {
+        "message_id": "job41"
+      },
+      "contracts": [
+        "delivery"
+      ],
+      "recovery": [],
+      "history": [],
+      "fault_budget": 1,
+      "health": "legacy.health"
+    },
+    "reader_ready": {
+      "versions": {
+        "relay": "1",
+        "consumer": "2"
+      },
+      "availability": {
+        "relay": "up",
+        "consumer": "up"
+      },
+      "communication": {
+        "ack": "pending"
+      },
+      "persistent": {
+        "queue": "legacy:job41",
+        "sequence": "41"
+      },
+      "workload": {
+        "message_id": "job41"
+      },
+      "contracts": [
+        "delivery"
+      ],
+      "recovery": [],
+      "history": [],
+      "fault_budget": 1,
+      "health": null
+    },
+    "incompatible": {
+      "versions": {
+        "relay": "2",
+        "consumer": "1"
+      },
+      "availability": {
+        "relay": "up",
+        "consumer": "up"
+      },
+      "communication": {
+        "ack": "rejected"
+      },
+      "persistent": {
+        "queue": "v2:job41",
+        "sequence": "41"
+      },
+      "workload": {
+        "message_id": "job41"
+      },
+      "contracts": [
+        "delivery"
+      ],
+      "recovery": [],
+      "history": [],
+      "fault_budget": 1,
+      "health": null
+    },
+    "delivered": {
+      "versions": {
+        "relay": "2",
+        "consumer": "2"
+      },
+      "availability": {
+        "relay": "up",
+        "consumer": "up"
+      },
+      "communication": {
+        "ack": "ack41"
+      },
+      "persistent": {
+        "queue": "empty",
+        "sequence": "41"
+      },
+      "workload": {
+        "message_id": "job41"
+      },
+      "contracts": [
+        "delivery"
+      ],
+      "recovery": [],
+      "history": [],
+      "fault_budget": 1,
+      "health": "delivered.health"
+    },
+    "uncertain": {
+      "versions": {
+        "relay": "2",
+        "consumer": "2"
+      },
+      "availability": {
+        "relay": "up",
+        "consumer": "up"
+      },
+      "communication": {
+        "ack": "lost"
+      },
+      "persistent": {
+        "queue": "v2:job41",
+        "sequence": "41"
+      },
+      "workload": {
+        "message_id": "job41"
+      },
+      "contracts": [
+        "delivery"
+      ],
+      "recovery": [
+        "restart"
+      ],
+      "history": [
+        "dedup_journal41"
+      ],
+      "fault_budget": 0,
+      "health": null
+    },
+    "drained": {
+      "versions": {
+        "relay": "2",
+        "consumer": "2"
+      },
+      "availability": {
+        "relay": "up",
+        "consumer": "up"
+      },
+      "communication": {
+        "ack": "ack41"
+      },
+      "persistent": {
+        "queue": "empty",
+        "sequence": "41"
+      },
+      "workload": {
+        "message_id": "job41"
+      },
+      "contracts": [
+        "delivery"
+      ],
+      "recovery": [],
+      "history": [
+        "dedup_journal41",
+        "ack_recovered"
+      ],
+      "fault_budget": 0,
+      "health": "drained.health"
+    }
+  },
+  "checks": {
+    "legacy.health": {
+      "contract": "delivery",
+      "expected": "Legacy envelope is readable."
+    },
+    "relay.first": {
+      "contract": "delivery",
+      "expected": "Old reader accepts the new envelope."
+    },
+    "reader.first": {
+      "contract": "delivery",
+      "expected": "New reader accepts the old envelope."
+    },
+    "relay.send": {
+      "contract": "delivery",
+      "expected": "New reader acknowledges job 41."
+    },
+    "relay.acklost": {
+      "contract": "delivery",
+      "expected": "Relay retains unacknowledged envelope; consumer journal contains job 41."
+    },
+    "reader.retry": {
+      "contract": "delivery",
+      "expected": "Restart reads journal; repeated envelope is acknowledged exactly once."
+    },
+    "delivered.health": {
+      "contract": "delivery",
+      "expected": "Queue is empty; exactly one delivery is recorded."
+    },
+    "drained.health": {
+      "contract": "delivery",
+      "expected": "Queue is empty after retry and journal contains one delivery."
+    }
+  },
+  "actions": [
+    {
+      "id": "upgrade-relay",
+      "from": "legacy",
+      "kind": "upgrade",
+      "service": "relay",
+      "outcomes": {
+        "normal": {
+          "to": "incompatible",
+          "check": "relay.first"
+        }
+      }
+    },
+    {
+      "id": "upgrade-consumer",
+      "from": "legacy",
+      "kind": "upgrade",
+      "service": "consumer",
+      "outcomes": {
+        "normal": {
+          "to": "reader_ready",
+          "check": "reader.first"
+        }
+      }
+    },
+    {
+      "id": "drain-queue",
+      "from": "reader_ready",
+      "kind": "upgrade",
+      "service": "relay",
+      "outcomes": {
+        "normal": {
+          "to": "delivered",
+          "check": "relay.send"
+        },
+        "ipc_loss": {
+          "to": "uncertain",
+          "check": "relay.acklost"
+        }
+      }
+    },
+    {
+      "id": "retry-delivery",
+      "from": "uncertain",
+      "kind": "restart",
+      "service": "consumer",
+      "outcomes": {
+        "normal": {
+          "to": "drained",
+          "check": "reader.retry"
+        }
+      }
+    }
+  ],
+  "revision": 1,
+  "format": 1,
+  "limits": {
+    "states": 128,
+    "edges": 512
+  }
+}

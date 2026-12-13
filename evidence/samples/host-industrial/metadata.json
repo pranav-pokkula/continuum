@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "host-51f5323713bd4681811c625350631ccd",
+  "scenario": "industrial",
+  "scenario_sha256": "4d2b1fe3af8dd6f32f82cb3fa1891e2280d0cbb81476314417e73e178201433c",
+  "classification": "actual_host",
+  "complete": true,
+  "environment": {
+    "host": "Darwin arm64",
+    "transport": "Unix domain sockets, POSIX test service loop",
+    "suite": "all",
+    "native_qnx": false
+  },
+  "binary_sha256": {
+    "continuum-runner": "8291bafa3871379544ac579f89e0016468a60a79e3913f3b8bcdbf1070372684",
+    "sensor-v1": "febbff3250960db69f613117d67aeef7ef12157d1ae3d4c819f677c2695fba5f",
+    "sensor-v2": "982b2f559e42e68388fa9c275692b857d52a66f4c97f15a44ada1779d3271b5d",
+    "controller-v1": "7654841707a9a4841f650aee2cab108ae98ec4c32033e40d857c2cd2275a0154",
+    "controller-v2": "f7053806ad7b94ab7fbbd17fb31f3fb2b3935ef0d22a6eb08e78035dad843b4b",
+    "config-v1": "765171a73310ce8ee378390a41cf1015e47f33bd260d08aff8cf205e404c1192",
+    "config-v2": "d0adbf3e6f1bb70be78af6f2103393941ccf4acd9d1402a7772c6adfb1620cf7"
+  },
+  "reproduce": "python3 scripts/host_rehearsal.py --output .continuum/new-host-run"
+}

@@ -1,0 +1,9 @@
+{"check": "cold.reopen", "verdict": "PASS", "observed": "Authored bounded-model fixture."}
+{"check": "index.ready", "verdict": "PASS", "observed": "Authored bounded-model fixture."}
+{"check": "open.copy", "verdict": "PASS", "observed": "Authored bounded-model fixture."}
+{"check": "publish.normal", "verdict": "PASS", "observed": "Authored bounded-model fixture."}
+{"check": "publish.offline", "verdict": "PASS", "observed": "Authored bounded-model fixture."}
+{"check": "sealed.copy", "verdict": "PASS", "observed": "Authored bounded-model fixture."}
+{"check": "start.indexed", "verdict": "PASS", "observed": "Authored bounded-model fixture."}
+{"check": "start.open", "verdict": "PASS", "observed": "Authored bounded-model fixture."}
+{"check": "start.sealed", "verdict": "PASS", "observed": "Authored bounded-model fixture."}

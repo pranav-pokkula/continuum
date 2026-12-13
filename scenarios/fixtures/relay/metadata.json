@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "classification": "synthetic_fixture",
+  "complete": true,
+  "scenario": "relay",
+  "scenario_sha256": "8820ef25747e8f27e394023e355e8ac606b561fbb4c3220f66cb98e4f684e30e",
+  "id": "fixture-relay-v1",
+  "environment": {
+    "source": "authored finite graph regression fixture"
+  },
+  "binary_sha256": {},
+  "reproduce": "python3 -m engine plan scenarios/examples/relay.json --bundle scenarios/fixtures/relay"
+}

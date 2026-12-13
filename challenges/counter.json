@@ -1,0 +1,239 @@
+{
+  "format": 1,
+  "id": "counter",
+  "components": {
+    "client": [
+      "1"
+    ],
+    "writer": [
+      "1"
+    ]
+  },
+  "initial": {
+    "before": "before.initial",
+    "after": "after.initial"
+  },
+  "goal": {
+    "count": "1",
+    "phase": "settled"
+  },
+  "invariant": "At most one durable effect for the isolated operation.",
+  "fault_budget": 1,
+  "assumptions": [
+    "One writer, one initially zero counter, one operation ID 4107.",
+    "A single controlled service exit consumes the fault budget before recovery begins.",
+    "No concurrent work or further fault during inspection or replay.",
+    "Receipt support must be installed before the original operation. A receipt and counter are atomically replaced in one application record."
+  ],
+  "limits": {
+    "beliefs": 256,
+    "choices": 512,
+    "intervention_sets": 16
+  },
+  "interventions": {
+    "inspect": {
+      "kind": "information",
+      "cost": 1,
+      "semantics": "Read the restarted writer's counter.",
+      "precondition": "Exclusive operation and read access after reconnect.",
+      "effect": "See absent or applied before selecting retry or skip.",
+      "applies": [
+        "before",
+        "after"
+      ]
+    },
+    "receipt": {
+      "kind": "behavior",
+      "cost": 2,
+      "semantics": "Record operation ID with each effect; replay the same ID.",
+      "precondition": "Installed beforehand for both histories.",
+      "effect": "Repeated requests settle the operation once without revealing the history.",
+      "applies": [
+        "before",
+        "after"
+      ]
+    }
+  },
+  "states": {
+    "before": {
+      "versions": {
+        "client": "1",
+        "writer": "1"
+      },
+      "persistent": {
+        "count": "0",
+        "phase": "unresolved"
+      },
+      "observation": "lost_ack",
+      "invariant": true
+    },
+    "after": {
+      "versions": {
+        "client": "1",
+        "writer": "1"
+      },
+      "persistent": {
+        "count": "1",
+        "phase": "unresolved"
+      },
+      "observation": "lost_ack",
+      "invariant": true
+    },
+    "seen_absent": {
+      "versions": {
+        "client": "1",
+        "writer": "1"
+      },
+      "persistent": {
+        "count": "0",
+        "phase": "inspected"
+      },
+      "observation": "absent",
+      "invariant": true
+    },
+    "seen_applied": {
+      "versions": {
+        "client": "1",
+        "writer": "1"
+      },
+      "persistent": {
+        "count": "1",
+        "phase": "inspected"
+      },
+      "observation": "applied",
+      "invariant": true
+    },
+    "one": {
+      "versions": {
+        "client": "1",
+        "writer": "1"
+      },
+      "persistent": {
+        "count": "1",
+        "phase": "settled"
+      },
+      "observation": "done",
+      "invariant": true
+    },
+    "zero": {
+      "versions": {
+        "client": "1",
+        "writer": "1"
+      },
+      "persistent": {
+        "count": "0",
+        "phase": "settled"
+      },
+      "observation": "done",
+      "invariant": true
+    },
+    "two": {
+      "versions": {
+        "client": "1",
+        "writer": "1"
+      },
+      "persistent": {
+        "count": "2",
+        "phase": "settled"
+      },
+      "observation": "done",
+      "invariant": false
+    }
+  },
+  "actions": {
+    "retry": {
+      "requires": [],
+      "from": {
+        "before": [
+          {
+            "to": "one",
+            "check": "before.retry",
+            "outcome": "completed"
+          }
+        ],
+        "after": [
+          {
+            "to": "two",
+            "check": "after.retry",
+            "outcome": "completed"
+          }
+        ],
+        "seen_absent": [
+          {
+            "to": "one",
+            "check": "before.diagnose.finish",
+            "outcome": "completed"
+          }
+        ]
+      }
+    },
+    "skip": {
+      "requires": [],
+      "from": {
+        "before": [
+          {
+            "to": "zero",
+            "check": "before.skip",
+            "outcome": "completed"
+          }
+        ],
+        "after": [
+          {
+            "to": "one",
+            "check": "after.skip",
+            "outcome": "completed"
+          }
+        ],
+        "seen_applied": [
+          {
+            "to": "one",
+            "check": "after.diagnose.finish",
+            "outcome": "completed"
+          }
+        ]
+      }
+    },
+    "inspect": {
+      "requires": [
+        "inspect"
+      ],
+      "from": {
+        "before": [
+          {
+            "to": "seen_absent",
+            "check": "before.diagnose.observe",
+            "outcome": "completed"
+          }
+        ],
+        "after": [
+          {
+            "to": "seen_applied",
+            "check": "after.diagnose.observe",
+            "outcome": "completed"
+          }
+        ]
+      }
+    },
+    "replay-id": {
+      "requires": [
+        "receipt"
+      ],
+      "from": {
+        "before": [
+          {
+            "to": "one",
+            "check": "before.receipt",
+            "outcome": "completed"
+          }
+        ],
+        "after": [
+          {
+            "to": "one",
+            "check": "after.receipt",
+            "outcome": "completed"
+          }
+        ]
+      }
+    }
+  }
+}

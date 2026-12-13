@@ -1,0 +1,23 @@
+{
+  "binary_sha256": {
+    "sensor-v2": "45bc1722397ce1e78963e303d7797c921d2b3b29eb701be89b25b00368a63370",
+    "controller-v2": "55340f22d12b8a330339b6bbe2b3be798de8b9b4180b574d90a519bf96999b58",
+    "config-v1": "ee2386b1eae1a70703dd09f70dc66b2d55a1e0ab529d5b28620f55c7ab1e08b4",
+    "config-v2": "6a5111cb691ff93a0c37296efb6b5a6b5d5715b3ec51534a66bf7e17b0e9407c",
+    "paired-runner": "9237ea876241707448352045a4a191428d15c89dedd1bb1545f353bc980593c3"
+  },
+  "source_sha256": {
+    "native/Makefile": "da37bac2c5c8218debbd346ef439f507281041bd65447e7768636f12351b52b4",
+    "native/include/continuum.h": "8a8f9f797b151f1a50e07e25c3706d6e4946997c79cd215aef0cbe7bc4f82dc7",
+    "native/runner/main.c": "d02443e7a6ddc4bc8c3abcff12ba48ef87fe3b2e69719eff985f36195c067900",
+    "native/runner/process.c": "809dfae4427fe05b1aa1daa78786fcb87707a2f24ef1d1b3f993d168f984b3ec",
+    "native/runner/process.h": "aa51f70f927870bafbd5aacd32cc7e249486a89d4a8ac3ebb6adfde42d07efe7",
+    "native/services/ipc.c": "36de99638ca0f95cae00874594f19bd81906a84acd65dcd7df7b315976257487",
+    "native/services/main.c": "9a0acf0f3c7890f855d8e92ed0a04f9e49d98f2b7fea6f1c15a3ddb3afcb5c16",
+    "native/services/state.c": "134d80240bb0a32929478482e07d1b0016898d575057e56a3ef8fbb3d8833bfc",
+    "native/services/workload.c": "5e9b7910c991ea6c3d01e26fd76af452aba25a25f06e7a267c4656773213f5d5",
+    "native/tests/state_test.c": "ce31990c0653447e518c3eba6254f273e293efbf96a1ef64dab9bf27404939bd",
+    "integrations/industrial-pair/trial.c": "1b8408177f613ad5556c4a617c8f27070159cee989b4d629da64d222c0b59719"
+  },
+  "command": "cc -D_QNX_SOURCE -std=c11 -O2 -Wall -Wextra -Werror -I. trial.c process.c ipc.c state.c -o paired-runner"
+}

@@ -1,0 +1,55 @@
+{
+  "scope": "POSIX host, original C persistence functions, private source copies",
+  "test_sha256": "7de71fa03ef5ecbb0c33c7cb17d47c0ffcdb298bed0bb94c3881bf0f0c3cf162",
+  "results": [
+    {
+      "version": "original",
+      "source_sha256": "3461aa60280be0318692cd32cd9b658a851384ef84ae55492f5f288876fc6fb5",
+      "test_returncode": 0,
+      "assessment": "baseline_pass"
+    },
+    {
+      "version": "drop_effect",
+      "source_sha256": "902d8209f2783689b3ea0f4151b17225bbc09dbecf65c49f194719a24bab9bb9",
+      "test_returncode": -6,
+      "assessment": "detected"
+    },
+    {
+      "version": "omit_receipt_from_commit",
+      "source_sha256": "9f188063f964478ba382b7d39bd15620a98b9e46abe76459a1eabf81e46ba7cb",
+      "test_returncode": -6,
+      "assessment": "detected"
+    },
+    {
+      "version": "reverse_duplicate_match",
+      "source_sha256": "4a8aecbd55cd7d77683ff532ba6b8991970be9aac908a507c7fe30d793a73bf0",
+      "test_returncode": -6,
+      "assessment": "detected"
+    },
+    {
+      "version": "ignore_stored_duplicate",
+      "source_sha256": "a834a968ca2920f0a631ebd45a91538132e2ecda35ba40f20b65cc65bb44a2b9",
+      "test_returncode": -6,
+      "assessment": "detected"
+    },
+    {
+      "version": "assume_empty_record",
+      "source_sha256": "e5debfaeaa9f28b0bd683f054f6fa5e59ace97be841a596c33d3cd8e96ea507e",
+      "test_returncode": -6,
+      "assessment": "detected"
+    },
+    {
+      "version": "accept_trailing_bytes",
+      "source_sha256": "fc9fd1eb0cf75b21979548a807d111db389d90d1812e13426e386cb4f8347c9f",
+      "test_returncode": -6,
+      "assessment": "detected"
+    },
+    {
+      "version": "omit_data_fsync",
+      "source_sha256": "043dea74ecae98d5169e7f2be8713a89c3f3f00a7d5e6005e82074471154712c",
+      "test_returncode": 0,
+      "assessment": "survived"
+    }
+  ],
+  "limitation": "Omitting fsync can survive a functional test with a running filesystem. This experiment does not measure physical persistence or power loss."
+}

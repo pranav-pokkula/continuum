@@ -1,0 +1,12 @@
+{"check": "after.diagnose.finish", "verdict": "PASS", "observed": "Authored bounded-model fixture."}
+{"check": "after.diagnose.observe", "verdict": "PASS", "observed": "Authored bounded-model fixture."}
+{"check": "after.initial", "verdict": "PASS", "observed": "Authored bounded-model fixture."}
+{"check": "after.receipt", "verdict": "PASS", "observed": "Authored bounded-model fixture."}
+{"check": "after.retry", "verdict": "FAIL", "observed": "Authored bounded-model fixture."}
+{"check": "after.skip", "verdict": "PASS", "observed": "Authored bounded-model fixture."}
+{"check": "before.diagnose.finish", "verdict": "PASS", "observed": "Authored bounded-model fixture."}
+{"check": "before.diagnose.observe", "verdict": "PASS", "observed": "Authored bounded-model fixture."}
+{"check": "before.initial", "verdict": "PASS", "observed": "Authored bounded-model fixture."}
+{"check": "before.receipt", "verdict": "PASS", "observed": "Authored bounded-model fixture."}
+{"check": "before.retry", "verdict": "PASS", "observed": "Authored bounded-model fixture."}
+{"check": "before.skip", "verdict": "FAIL", "observed": "Authored bounded-model fixture."}

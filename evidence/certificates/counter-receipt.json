@@ -1,0 +1,107 @@
+{
+  "format": "continuum.belief-certificate.v1",
+  "model_sha256": "f90e2619ac8f4ed4900d885808394b280fe8594561d7c222597d7844bf2e0cf2",
+  "model_id": "counter",
+  "classification": "actual_native_qnx",
+  "experiment": "counter-6994316916c847f4a1d472823eaf26d4",
+  "binary_sha256": {
+    "counter-lab": "d4d7204591ec84198bfee4ef3776eb46059deb4c27dcfa70835b3f500d2f0cb0"
+  },
+  "manifest_sha256": "e90342b14ebbb211bc8f6c862bf996d7a41e8508be9a1f26d9ba430fd0762ab9",
+  "evidence_sha256": "396c4bfc9318ca6413ef55f95e950a2187e3a14ad4e960c2f7dc4155ab339ac3",
+  "enabled": [
+    "receipt"
+  ],
+  "fault_budget": 1,
+  "goal": {
+    "count": "1",
+    "phase": "settled"
+  },
+  "invariant": "At most one durable effect for the isolated operation.",
+  "assumptions": [
+    "One writer, one initially zero counter, one operation ID 4107.",
+    "A single controlled service exit consumes the fault budget before recovery begins.",
+    "No concurrent work or further fault during inspection or replay.",
+    "Receipt support must be installed before the original operation. A receipt and counter are atomically replaced in one application record."
+  ],
+  "scope": "Bounded recovery relative to this supplied challenge and acquisition; no physical safety, completeness, authenticity or certification guarantee.",
+  "initial": {
+    "ipc=-1,errno=3,restarted=true": [
+      "after",
+      "before"
+    ]
+  },
+  "initial_proofs": {
+    "after": {
+      "check": "after.initial",
+      "verdict": "PASS",
+      "lines": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "before": {
+      "check": "before.initial",
+      "verdict": "PASS",
+      "lines": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "nodes": {
+    "after+before": {
+      "members": [
+        "after",
+        "before"
+      ],
+      "rank": 1,
+      "action": "replay-id",
+      "branches": {
+        "done": "one"
+      },
+      "proof": [
+        {
+          "source": "after",
+          "outcome": "completed",
+          "to": "one",
+          "check": "after.receipt",
+          "verdict": "PASS",
+          "lines": [
+            8
+          ]
+        },
+        {
+          "source": "before",
+          "outcome": "completed",
+          "to": "one",
+          "check": "before.receipt",
+          "verdict": "PASS",
+          "lines": [
+            4
+          ]
+        }
+      ],
+      "identities": {
+        "after": "283e3e8203d42014438e00c08641f173953e816d016c87aed66493495ca28800",
+        "before": "523c12f8fe0ac8847f4c9ba9143d9d7175f7d10b89857bf6815f0194a5bac25e"
+      }
+    },
+    "one": {
+      "members": [
+        "one"
+      ],
+      "rank": 0,
+      "action": null,
+      "branches": {},
+      "proof": [],
+      "identities": {
+        "one": "7f0806b16751855df451c57df3e6421f683155e7817d842831b608af14c764a8"
+      }
+    }
+  }
+}

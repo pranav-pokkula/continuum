@@ -1,0 +1,122 @@
+[
+  {
+    "edition": "baseline",
+    "step": "venv without pip",
+    "seconds": 0.2613,
+    "exit": 0
+  },
+  {
+    "edition": "baseline",
+    "step": "first offline industrial gate",
+    "seconds": 0.1654,
+    "exit": 0
+  },
+  {
+    "edition": "baseline",
+    "step": "explicit counter gate",
+    "seconds": 0.048,
+    "exit": 0
+  },
+  {
+    "edition": "enhanced",
+    "step": "venv without pip",
+    "seconds": 0.1474,
+    "exit": 0
+  },
+  {
+    "edition": "enhanced",
+    "step": "install launcher",
+    "seconds": 0.0032,
+    "exit": 0
+  },
+  {
+    "edition": "enhanced",
+    "step": "industrial init",
+    "seconds": 0.1793,
+    "exit": 0
+  },
+  {
+    "edition": "enhanced",
+    "step": "industrial validate",
+    "seconds": 0.0395,
+    "exit": 0
+  },
+  {
+    "edition": "enhanced",
+    "step": "industrial gate",
+    "seconds": 0.0905,
+    "exit": 0
+  },
+  {
+    "edition": "enhanced",
+    "step": "counter init",
+    "seconds": 0.0725,
+    "exit": 0
+  },
+  {
+    "edition": "enhanced",
+    "step": "counter validate",
+    "seconds": 0.0448,
+    "exit": 0
+  },
+  {
+    "edition": "enhanced",
+    "step": "counter gate",
+    "seconds": 0.0522,
+    "exit": 0
+  },
+  {
+    "edition": "enhanced",
+    "step": "git-pick init",
+    "seconds": 0.0393,
+    "exit": 0
+  },
+  {
+    "edition": "enhanced",
+    "step": "git-pick validate",
+    "seconds": 0.0388,
+    "exit": 0
+  },
+  {
+    "edition": "enhanced",
+    "step": "git-pick gate",
+    "seconds": 0.0456,
+    "exit": 0
+  },
+  {
+    "edition": "enhanced",
+    "step": "industrial-pair init",
+    "seconds": 0.0404,
+    "exit": 0
+  },
+  {
+    "edition": "enhanced",
+    "step": "industrial-pair validate",
+    "seconds": 0.0377,
+    "exit": 0
+  },
+  {
+    "edition": "enhanced",
+    "step": "industrial-pair gate",
+    "seconds": 0.0488,
+    "exit": 0
+  },
+  {
+    "edition": "enhanced",
+    "step": "sqlite-catalog init",
+    "seconds": 0.0394,
+    "exit": 0
+  },
+  {
+    "edition": "enhanced",
+    "step": "sqlite-catalog validate",
+    "seconds": 0.037,
+    "exit": 0
+  },
+  {
+    "edition": "enhanced",
+    "step": "sqlite-catalog gate",
+    "seconds": 0.0446,
+    "exit": 0
+  }
+]

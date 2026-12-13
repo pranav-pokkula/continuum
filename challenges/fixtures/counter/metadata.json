@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "challenge-fixture-counter",
+  "classification": "synthetic_fixture",
+  "scenario": "counter",
+  "scenario_sha256": "f90e2619ac8f4ed4900d885808394b280fe8594561d7c222597d7844bf2e0cf2",
+  "complete": true,
+  "environment": {
+    "source": "authored finite-model fixture"
+  },
+  "binary_sha256": {},
+  "reproduce": "python3 -m engine.challenges analyze challenges/counter.json --bundle challenges/fixtures/counter"
+}

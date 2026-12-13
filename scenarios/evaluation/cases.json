@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "cases": [
+    {"id":"protected-industrial","base":"industrial","expected":"PASS"},
+    {"id":"relay-journal","base":"relay","expected":"PASS"},
+    {"id":"snapshot-operation-absent","base":"industrial","remove":["config_ready:take-snapshot"],"expected":"FAIL"},
+    {"id":"unobserved-postcommit","base":"industrial","missing":["protected_migrate.interrupt"],"expected":"INCONCLUSIVE"},
+    {"id":"unknown-restore","base":"industrial","outcomes":{"restore.protected":"UNKNOWN"},"expected":"INCONCLUSIVE"},
+    {"id":"failed-restore","base":"industrial","outcomes":{"restore.protected":"FAIL"},"expected":"FAIL"},
+    {"id":"healthy-unsafe-order-still-dead-end","base":"industrial","outcomes":{"sensor.early_upgrade":"PASS"},"expected":"PASS"},
+    {"id":"initial-state-contaminated","base":"industrial","outcomes":{"initial.health":"FAIL"},"expected":"FAIL"},
+    {"id":"target-health-broken","base":"industrial","outcomes":{"desired.health":"FAIL"},"expected":"FAIL"},
+    {"id":"target-health-unmeasured","base":"relay","missing":["delivered.health"],"expected":"INCONCLUSIVE"},
+    {"id":"retry-not-measured","base":"relay","missing":["reader.retry"],"expected":"INCONCLUSIVE"},
+    {"id":"bad-normal-send","base":"relay","outcomes":{"relay.send":"FAIL"},"expected":"FAIL"},
+    {"id":"sensor-input-unit-regression","base":"industrial","outcomes":{"sensor.upgrade":"FAIL"},"expected":"FAIL"},
+    {"id":"truncated-state-budget","base":"industrial","limits":{"states":3,"edges":512},"expected":"INCONCLUSIVE"},
+    {"id":"truncated-edge-budget","base":"relay","limits":{"states":128,"edges":1},"expected":"INCONCLUSIVE"},
+    {"id":"recovery-terminal-unhealthy","base":"industrial","outcomes":{"restored.health":"FAIL"},"expected":"FAIL"},
+    {"id":"normal-only-relay","base":"relay","normal_only":["reader_ready:drain-queue"],"missing":["reader.retry"],"expected":"PASS"},
+    {"id":"migration-start-failure","base":"industrial","outcomes":{"protected_migrate.normal":"FAIL"},"expected":"FAIL"},
+    {"id":"cyclic-retry-only","base":"relay","remove":["uncertain:retry-delivery"],"loop_at":"uncertain","expected":"FAIL"},
+    {"id":"optional-cycle","base":"relay","loop_at":"uncertain","expected":"PASS"}
+  ]
+}

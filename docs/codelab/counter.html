@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The lost reply · CONTINUUM QNX codelab</title>
+<meta name="description" content="Use two recorded QNX executions and a native counter to test which recovery action can follow a lost IPC reply.">
+<style>
+:root{--paper:#fbfaf6;--ink:#18302d;--muted:#47645b;--line:#c4d0c7;--green:#096248}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 'Source Sans 3',system-ui,sans-serif}header{background:#153e38;color:#f4f6e8;border-top:6px solid #b9dd8a;padding:2.6rem max(6vw,1.2rem)}header a{color:#d5eabb}header p{max-width:50rem;margin-bottom:0}h1,h2{line-height:1.15;letter-spacing:-.045em}h1{font-size:clamp(2.8rem,7vw,5.3rem);margin:.6rem 0}main{max-width:880px;margin:auto;padding:1.2rem clamp(1.1rem,4vw,3.5rem) 5rem}h2{font-size:clamp(1.6rem,4vw,2.25rem);border-top:1px solid var(--line);padding-top:1.3rem;margin-top:2.5rem}code,pre{font-family:'IBM Plex Mono',ui-monospace,monospace}code{font-size:.87em;overflow-wrap:anywhere}pre{overflow:auto;padding:1rem 1.25rem;color:#eff4dc;background:#173c36;border-left:5px solid #a5ce87;line-height:1.55}pre code{overflow-wrap:normal}summary,a{color:var(--green)}details{padding:.9rem 1rem;border:1px solid var(--line);border-radius:.25rem}summary{font-weight:650;cursor:pointer}th,td{text-align:left;vertical-align:top;padding:.5rem .7rem;border-bottom:1px solid var(--line)}table{width:100%;border-collapse:collapse}caption{text-align:left;margin-bottom:.5rem;color:var(--muted)}a:focus-visible,summary:focus-visible{outline:3px solid #5179ac;outline-offset:3px}footer{margin-top:3rem;color:var(--muted)}@media(max-width:550px){table{font-size:.9rem}th,td{padding:.4rem .25rem}}form{margin:1rem 0;padding:1rem;border:1px solid var(--line);border-radius:8px;background:#eef4ef}
+.field-grid{display:flex;align-items:end;gap:.7rem;flex-wrap:wrap}form label{display:grid;font-weight:620;font-size:.9rem}
+select,button{font:inherit;color:var(--ink);background:white;padding:.45rem;border:1px solid #719789;border-radius:5px}
+button{background:var(--green);color:white;cursor:pointer}.recording-result{min-height:2rem;margin-top:.6rem}
+.flow{width:100%;max-width:650px;height:auto;display:block}form :focus-visible{outline:3px solid #5179ac;outline-offset:2px}
+</style>
+</head>
+<body><header><a href="index.html">CONTINUUM / Codelab</a><h1>The lost reply</h1>
+<p>Recover a non-idempotent operation after its QNX service exits. Determine when an engineer needs a new observation and when changing the operation itself is sufficient.</p></header>
+<main>
+<h2>Predict the effect</h2>
+<p>A single writer owns a counter initially set to zero. Its client sends “add one” with operation ID 4107. The service dies while the client is waiting for its reply. The client reconnects to the restarted service. The release requirement is a final count of exactly one.</p>
+<p>Write down your decision before you inspect the trace. Would you retry the request or skip it? Give one history in which your decision fails.</p>
+<form data-prediction><div class="field-grid"><label>Writer exits<select name="boundary"><option value="before">Before effect</option><option value="after">After effect</option></select></label><label>Recovery choice<select name="action"><option value="retry">Retry</option><option value="skip">Skip</option><option value="diagnose">Inspect, then act</option><option value="receipt">Replay with receipt</option></select></label><label>Predicted final count<select name="count"><option>0</option><option selected>1</option><option>2</option></select></label><button type="submit">Reveal recorded event</button></div><div class="recording-result" role="status" aria-live="polite">Choose a history and predict the count. Each result comes from a recorded QNX trial.</div></form>
+<details><summary>Compare your prediction</summary><p>If the writer died before publishing the record, skipping leaves zero. If it published the record and died before acknowledging the request, retrying increments again. The client needs a decision that works across both histories.</p></details>
+<h2>Read the caller's evidence</h2>
+<p>In <code>native/ambiguity/counter.c</code>, <code>server</code> receives a request from its supervisor over a QNX channel. The two hooks exit at deterministic points surrounding the file update. Both use exit status 75. The wire request has the same operation and ID in both histories. <code>request</code> attaches a side channel, arms a send/reply timeout and invokes <code>MsgSend</code>. When a receiving process terminates, the call's failure informs the caller about communication. The application's commit depends on where that process was in its own work. <a href="https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgsend.html">QNX 8 MsgSend reference</a></p>
+<p>With Python 3 and the repository, verify the two recorded acquisitions offline from the repository root. Each bundle contains eight observations on QNX 8.0.0 x86-64.</p>
+<pre><code>python3 scripts/ambiguity.py verify evidence/challenges/qnx-counter
+python3 scripts/ambiguity.py verify evidence/challenges/qnx-counter-repeat</code></pre>
+<p>In both acquisitions every interrupted request returned <code>-1</code> with <code>errno=3</code>. Both services restarted. The test harness could inspect the hidden count, zero before the effect and one after it. The blind client receives the failed call and can reconnect. The policy function has no parameter for the fault location or hidden count. <a href="../../evidence/challenges/qnx-counter/events.jsonl">First raw acquisition</a> · <a href="../../evidence/challenges/qnx-counter-repeat/events.jsonl">Repeat acquisition</a></p>
+<figure><svg viewBox="0 0 650 145" class="flow" role="img" aria-label="Client sends request to the writer over native IPC. Before publishing, count is zero. After publishing and before reply, count is one. Both restart with the same lost reply."><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#38665a"/></marker></defs><g fill="#e9f2e7" stroke="#618d77"><rect x="5" y="53" width="115" height="39" rx="6"/><rect x="205" y="53" width="140" height="39" rx="6"/><rect x="415" y="15" width="225" height="39" rx="6"/><rect x="415" y="90" width="225" height="39" rx="6"/></g><g fill="none" stroke="#38665a" stroke-width="2" marker-end="url(#arrow)"><path d="M120 72 H200"/><path d="M345 72 L410 35"/><path d="M345 72 L410 109"/></g><g font-family="system-ui" font-size="15" text-anchor="middle" fill="#18302d"><text x="62" y="78">Client</text><text x="275" y="78">QNX writer</text><text x="528" y="40">Before commit · count 0</text><text x="528" y="115">After commit · count 1</text></g></svg><figcaption>IPC reports a failed request in both histories. Only the stored effect differs.</figcaption></figure>
+<h2>Compare the four policies</h2>
+<table><caption>Final counter values measured in both native acquisitions</caption><thead><tr><th scope="col">Recovery policy</th><th scope="col">Died before effect</th><th scope="col">Died after effect</th></tr></thead><tbody>
+<tr><th scope="row">Retry request</th><td>1</td><td>2 · duplicate</td></tr>
+<tr><th scope="row">Skip request</th><td>0 · missing</td><td>1</td></tr>
+<tr><th scope="row">Diagnose first</th><td>1</td><td>1</td></tr>
+<tr><th scope="row">Retry with receipt</th><td>1</td><td>1</td></tr>
+</tbody></table>
+<p>Diagnosis sends <code>INSPECT</code> to the restarted writer. With exactly one known operation and an initial count of zero, observing one establishes that the effect was applied. The client retries only when it observes zero.</p>
+<p>Receipt mode changes the writer before the first request. On publication, <code>apply_increment</code> writes the new count and the operation ID into one canonical record. It flushes the staging file and renames it over the active file. After restart the same ID can be sent unconditionally. A matching receipt causes the writer to return success without incrementing. This implementation retains one receipt for one operation. <a href="../../native/ambiguity/record.c">Record implementation</a></p>
+<p>Extract the two after-effect rows below. Compare the repeated logical ID, the committed receipt and the final count. PID values can change between acquisitions.</p>
+<pre><code>python3 - &lt;&lt;'PY'
+import json
+from pathlib import Path
+folder = Path("evidence/challenges/qnx-counter")
+for line in (folder / "events.jsonl").read_text().splitlines():
+    r = json.loads(line)
+    if r["check"] in {"after.retry", "after.receipt"}:
+        print(r["check"], r["attempt_ids"], r["hidden_receipt_id"],
+              r["deduplicated"], r["final_count"])
+PY</code></pre>
+<p>Observed in the first acquisition</p>
+<pre><code>after.retry [4107, 4107] 0 False 2
+after.receipt [4107, 4107] 4107 True 1</code></pre>
+<h2>Run the native workload</h2>
+<p>The recording exercises need no QNX installation. Re-execution requires an authorized QNX 8 x86-64 target, qcc, a writable guest deployment directory and authenticated loopback SSH. The existing project adapter can stage the compiler and snapshot guest separately on a memory-constrained host. Use the transport guide to configure the existing environment and verify the guest's key. <a href="../TRANSPORT.md">Transport guide</a></p>
+<pre><code>python3 scripts/qnx.py start-build
+python3 scripts/ambiguity.py build
+python3 scripts/qnx.py stop-build
+python3 scripts/qnx.py start-target
+python3 scripts/qnx.py wait
+python3 scripts/ambiguity.py run --output .continuum/runs/counter-codelab-01
+python3 scripts/ambiguity.py verify .continuum/runs/counter-codelab-01
+python3 scripts/qnx.py stop-target</code></pre>
+<p>Use an unused host output directory. If the guest is already available, begin its stage at <code>wait</code>. Authentication may require interactive verification on a fresh snapshot. The adapter transfers <code>build/ambiguity/counter-lab</code>, reads it back to check its hash and runs it in an isolated guest directory. When provisioning your own equivalent sandbox, place the executable in an empty writable directory you own, then run <code>./counter-lab</code> there. The runner creates a private subdirectory, initializes the counter for each row, reaps each service and removes its files.</p>
+<h2>Verify both branches of the decision</h2>
+<p>Run these commands in the source checkout. The first analyzes the union of both possible histories using only the caller's observations. Its expected exit is 1. The second command considers four intervention sets and returns a minimum sufficient cost of one for inspection. The third checks a saved inspection policy against the QNX evidence.</p>
+<pre><code>python3 -m engine.challenges analyze challenges/counter.json --bundle evidence/challenges/qnx-counter
+python3 -m engine.challenges synthesize challenges/counter.json --bundle evidence/challenges/qnx-counter
+python3 -m engine.challenges.check challenges/counter.json evidence/challenges/qnx-counter evidence/certificates/counter-diagnosis.json</code></pre>
+<p>The checker accepts four belief nodes and three choices. In a copy of the certificate, remove <code>nodes["after+before"]["branches"]["applied"]</code>. Verify the copy with the same model and evidence. Expect exit 3 and an error about an omitted branch. Explain which caller observation now lacks a recovery decision.</p>
+<h2>Take the checked evidence to a release gate</h2>
+<p>In the workstation open <a href="../../?view=passport&amp;case=counter">the counter inspection passport</a>. Compare it with the counter without intervention. In each passport inspect Conditions, Recovery policy and Evidence. Change the case to the industrial release to see a separate full-state decision. A green outcome for one model does not transfer to the other.</p>
+<pre><code>python3 -m engine.passport challenges/counter.json --bundle evidence/challenges/qnx-counter --enable inspect --output build/codelab-counter-passport</code></pre>
+<p>Use a fresh output directory. Open <code>index.html</code> or read <code>passport.json</code> for the verdict, identities, conditions and limitations. This command evaluates recorded evidence on the host. Building fresh native observations is the separate authenticated target procedure above.</p>
+<h2>Challenge the assumptions</h2>
+<ol>
+<li>Remove <code>hidden_count</code> from the information available to a hypothetical operator. Which of the four policies can the operator still execute? Distinguish a diagnostic IPC call from harness inspection.</li>
+<li>Suppose an unrelated writer can also increment. Would <code>INSPECT</code> returning one establish the same fact? Write a counterexample. Then compare it with the recorded single-writer assumptions.</li>
+<li>Change the evidence consumer's branch set in a disposable exercise to omit the after-effect history. Which blind action would now appear safe? Find the specific real row that refutes it.</li>
+<li>Run the production record regression and mutation harness below. Inspect the surviving removal of <code>fsync</code>. Explain why verifying a process-level effect across a restart cannot establish physical power-loss durability.</li>
+</ol>
+<pre><code>sh native/ambiguity/tests/host-record.sh
+python3 native/ambiguity/tests/mutate.py</code></pre>
+<p>The native experiment bounds the fault budget to one service exit, allows one writer and models a single logical operation. The filesystem remains operational during the interruption. Atomic replacement keeps the receipt and effect in the same published application record. These observations do not establish multiwriter deduplication, unlimited receipt retention or survival of a hardware power cut.</p>
+<footer><a href="index.html">Industrial rollback codelab</a> · <a href="../../native/ambiguity/tests/mutation-final.json">Host mutation results</a> · <a href="../../LICENSE">Project license</a></footer>
+</main><script src="predict.js" defer></script></body></html>

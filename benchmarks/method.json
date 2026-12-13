@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "class": "implementer-authored synthetic recovery challenges",
+  "design": "All six methods see the same workload and available measurements in each case. A, B and C use the nominal synthetic probes declared per workload. D gets a privileged state observation. E uses the declared observations and installed capabilities. F can select additional supported capabilities and must independently check any positive witness.",
+  "scores": "Compare A through E with expected_current; F with expected_catalog. Count approval on FAIL, rejection on PASS and conclusive decisions on INCONCLUSIVE separately. A conditional repair is never counted as an original release approval.",
+  "nominal": {
+    "counter": {"final_check":"before.retry","dependencies":{"writer":[],"client":["writer"]},"version_checks":["before.retry","after.skip"]},
+    "mailbox": {"final_check":"index.ready","dependencies":{"archive":[],"ingress":["archive"],"reader":["archive"]},"version_checks":["open.copy","sealed.copy","index.ready"]}
+  },
+  "cases": [
+    {"id":"counter-unobserved","workload":"counter","installed":[],"remove":[],"fail":[],"expected_current":"FAIL","expected_catalog":"PASS"},
+    {"id":"counter-inspection","workload":"counter","installed":["inspect"],"remove":[],"fail":[],"expected_current":"PASS","expected_catalog":"PASS"},
+    {"id":"counter-receipts","workload":"counter","installed":["receipt"],"remove":[],"fail":[],"expected_current":"PASS","expected_catalog":"PASS"},
+    {"id":"counter-missing-initial","workload":"counter","installed":[],"remove":["before.initial"],"fail":[],"expected_current":"INCONCLUSIVE","expected_catalog":"INCONCLUSIVE"},
+    {"id":"counter-unmeasured-inspect","workload":"counter","installed":["inspect"],"remove":["before.diagnose.observe"],"fail":[],"expected_current":"INCONCLUSIVE","expected_catalog":"PASS"},
+    {"id":"counter-no-supported-fix","workload":"counter","installed":[],"remove":[],"fail":["after.diagnose.observe","after.receipt"],"expected_current":"FAIL","expected_catalog":"FAIL"},
+    {"id":"mailbox-fanout","workload":"mailbox","installed":[],"remove":[],"fail":[],"expected_current":"PASS","expected_catalog":"PASS"},
+    {"id":"mailbox-unmeasured-reopen","workload":"mailbox","installed":[],"remove":["cold.reopen"],"fail":[],"expected_current":"INCONCLUSIVE","expected_catalog":"INCONCLUSIVE"},
+    {"id":"mailbox-failed-reopen","workload":"mailbox","installed":[],"remove":[],"fail":["cold.reopen"],"expected_current":"FAIL","expected_catalog":"FAIL"}
+  ],
+  "limits": "These cases are authored and known, including expectations. A and C are nominal probe proxies, B tests declared dependency order. No independent adoption, latency benefit, held-out accuracy or safety population is inferred. The original complementary 20-case release benchmark keeps its separate denominator."
+}

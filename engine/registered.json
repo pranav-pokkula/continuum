@@ -1,0 +1,79 @@
+{
+  "industrial-v1": {
+    "model": "scenarios/examples/industrial.json",
+    "model_sha256": "4d2b1fe3af8dd6f32f82cb3fa1891e2280d0cbb81476314417e73e178201433c",
+    "bundle": "evidence/samples/qnx-industrial",
+    "build_sha256": "474a44b289f016809c896c1dcc257eab0a2f7709fcb492c8ce7f3837c6030e09",
+    "acquisitions": [
+      "8c8970ec385a8740682e4814cbfe1c7db72fb38fdecc757c727dc1bf84979337",
+      "9cf8ae503661a389d5d8109d6eb2d1061aea9601381cf34225ab2e01852235cb",
+      "65d77697f23bb848ea5352addeec02d09ac02fbe2bd2d4118a6d31b82bc7b259",
+      "b8adbad15beceb5fb033f4191d2e87f83d2ccba5aae04cd2e42f191967c2c149"
+    ],
+    "runner": [
+      "qnx.py",
+      "run"
+    ],
+    "enable": []
+  },
+  "counter-v1": {
+    "model": "challenges/counter.json",
+    "model_sha256": "f90e2619ac8f4ed4900d885808394b280fe8594561d7c222597d7844bf2e0cf2",
+    "bundle": "evidence/challenges/qnx-counter",
+    "build_sha256": "e3cdb85fdf510f5b5dc97648f3268b38a9af54f7842040695a6def9b69199a08",
+    "acquisitions": [
+      "e90342b14ebbb211bc8f6c862bf996d7a41e8508be9a1f26d9ba430fd0762ab9",
+      "ad299daf7acef37dd842647df64d6950167de20e246ed9710f5fd9bbf8d4192d",
+      "2330b9dc736d9a3a05799d3c167e5da127e840fad73c595c900da1a41abdfe00"
+    ],
+    "runner": [
+      "ambiguity.py",
+      "run"
+    ],
+    "enable": [
+      "inspect"
+    ]
+  },
+  "sqlite-catalog-v1": {
+    "model": "challenges/sqlite-catalog.json",
+    "model_sha256": "974816b7127c87f61cda91fbdd97969050f15bff5ddaa203044278690d4cc62f",
+    "bundle": "evidence/challenges/qnx-sqlite-catalog",
+    "build_sha256": "09c8313abbe98acaf330caf8c712737810dc8f107650afee05b53882875d9a96",
+    "acquisitions": [
+      "2d00314cfeb5cd832a17c2d740232fa12778d64cad1fce46b6c382929c569d1a"
+    ],
+    "runner": [
+      "sqlite_catalog.py"
+    ],
+    "enable": []
+  },
+  "git-pick-v1": {
+    "model": "challenges/git-pick.json",
+    "model_sha256": "ee34679f3c8bb775ccf56b85a7fa3294d5828e21bb5672b903171a5f426de62d",
+    "bundle": "evidence/challenges/qnx-git-pick",
+    "build_sha256": "787189b90cefb92b482c90131bf4cb810000c02c25a93dd3a597ce3eaf7099ef",
+    "acquisitions": [
+      "94475cc8907b41cc65aee46c7a66ae77d6a0056606cd2f6e05b8ec93fd03a9bd"
+    ],
+    "runner": [
+      "git_pick.py"
+    ],
+    "enable": []
+  },
+  "industrial-pair-v1": {
+    "model": "challenges/industrial-pair.json",
+    "model_sha256": "97c3f42bb01aab4ce2a19e5272133effb4eef76c94f1cf4a78adff24693c2d1d",
+    "bundle": "evidence/challenges/qnx-industrial-pair",
+    "build_sha256": "bce1e78c128f8794ffac5d841d997958fee89abfe6e7e5a21d5d8d876f11eae2",
+    "acquisitions": [
+      "ccd5c931d92c594a5144b0552a41f947baa01d032083831e253e6a7f043cbd47",
+      "b7c0fba65c393b2dd9ef64f951da067ad9e9cc3d131f2084842f6c59390532ac"
+    ],
+    "runner": [
+      "industrial_pair.py"
+    ],
+    "enable": [
+      "inspect"
+    ]
+  }
+}

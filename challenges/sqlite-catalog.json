@@ -1,0 +1,84 @@
+{
+  "format": 1,
+  "id": "sqlite-catalog",
+  "components": {
+    "catalog": [
+      "1"
+    ]
+  },
+  "initial": {
+    "empty": "split.stopped",
+    "legacy": "atomic.stopped"
+  },
+  "goal": {
+    "search": "normalized"
+  },
+  "invariant": "Preserve both source inventory rows and quantities.",
+  "fault_budget": 1,
+  "assumptions": [
+    "One writer closes before the rebuild finishes. Reconciliation runs without a second stop.",
+    "The authoritative catalog is intact and exclusively writable by this application."
+  ],
+  "limits": {
+    "beliefs": 16,
+    "choices": 24,
+    "intervention_sets": 2
+  },
+  "interventions": {},
+  "states": {
+    "empty": {
+      "versions": {
+        "catalog": "1"
+      },
+      "persistent": {
+        "search": "empty",
+        "inventory": "two-intact-items"
+      },
+      "observation": "empty",
+      "invariant": true
+    },
+    "legacy": {
+      "versions": {
+        "catalog": "1"
+      },
+      "persistent": {
+        "search": "legacy",
+        "inventory": "two-intact-items"
+      },
+      "observation": "legacy",
+      "invariant": true
+    },
+    "normalized": {
+      "versions": {
+        "catalog": "1"
+      },
+      "persistent": {
+        "search": "normalized",
+        "inventory": "two-intact-items"
+      },
+      "observation": "normalized",
+      "invariant": true
+    }
+  },
+  "actions": {
+    "reindex": {
+      "requires": [],
+      "from": {
+        "empty": [
+          {
+            "to": "normalized",
+            "check": "split.rebuilt",
+            "outcome": "completed"
+          }
+        ],
+        "legacy": [
+          {
+            "to": "normalized",
+            "check": "atomic.rebuilt",
+            "outcome": "completed"
+          }
+        ]
+      }
+    }
+  }
+}

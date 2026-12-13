@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "paired-3509051b767046249dfe39456397473a",
+  "scenario": "industrial-pair",
+  "complete": true,
+  "classification": "actual_native_qnx",
+  "binary_sha256": {
+    "sensor-v2": "45bc1722397ce1e78963e303d7797c921d2b3b29eb701be89b25b00368a63370",
+    "controller-v2": "55340f22d12b8a330339b6bbe2b3be798de8b9b4180b574d90a519bf96999b58",
+    "config-v1": "ee2386b1eae1a70703dd09f70dc66b2d55a1e0ab529d5b28620f55c7ab1e08b4",
+    "config-v2": "6a5111cb691ff93a0c37296efb6b5a6b5d5715b3ec51534a66bf7e17b0e9407c",
+    "paired-runner": "9237ea876241707448352045a4a191428d15c89dedd1bb1545f353bc980593c3"
+  },
+  "scenario_sha256": "97c3f42bb01aab4ce2a19e5272133effb4eef76c94f1cf4a78adff24693c2d1d",
+  "environment": {
+    "target": "QNX 8.0.0 x86_64",
+    "compiler": "QNX clang version 22.1.8",
+    "service_compiler": "QNX qcc GCC 12.2.0 gcc_ntox86_64"
+  },
+  "reproduce": "python3 scripts/industrial_pair.py --output .continuum/new-paired-run"
+}

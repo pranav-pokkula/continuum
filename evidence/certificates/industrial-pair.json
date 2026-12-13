@@ -1,0 +1,169 @@
+{
+  "format": "continuum.belief-certificate.v1",
+  "model_sha256": "97c3f42bb01aab4ce2a19e5272133effb4eef76c94f1cf4a78adff24693c2d1d",
+  "model_id": "industrial-pair",
+  "classification": "actual_native_qnx",
+  "experiment": "paired-16c60e84a245410fbaf3981f4e5cc9da",
+  "binary_sha256": {
+    "sensor-v2": "45bc1722397ce1e78963e303d7797c921d2b3b29eb701be89b25b00368a63370",
+    "controller-v2": "55340f22d12b8a330339b6bbe2b3be798de8b9b4180b574d90a519bf96999b58",
+    "config-v1": "ee2386b1eae1a70703dd09f70dc66b2d55a1e0ab529d5b28620f55c7ab1e08b4",
+    "config-v2": "6a5111cb691ff93a0c37296efb6b5a6b5d5715b3ec51534a66bf7e17b0e9407c",
+    "paired-runner": "9237ea876241707448352045a4a191428d15c89dedd1bb1545f353bc980593c3"
+  },
+  "manifest_sha256": "ccd5c931d92c594a5144b0552a41f947baa01d032083831e253e6a7f043cbd47",
+  "evidence_sha256": "b20604dfbf8f2509afa533ae631eec8f0cccbd45b57f086f8e4285697ff4c63d",
+  "enabled": [
+    "inspect"
+  ],
+  "fault_budget": 1,
+  "goal": {
+    "deployment": "paired"
+  },
+  "invariant": "The persistent threshold remains 45000 and the committed schema is preserved during recovery.",
+  "assumptions": [
+    "One deterministic writer exit before recovery. No concurrent update or further fault.",
+    "Required deployment pairs are config v1 with schema 1 or config v2 with schema 2."
+  ],
+  "scope": "Bounded recovery relative to this supplied challenge and acquisition; no physical safety, completeness, authenticity or certification guarantee.",
+  "initial": {
+    "rc=-1,errno=3,restarted=true": [
+      "after",
+      "before"
+    ]
+  },
+  "initial_proofs": {
+    "after": {
+      "check": "after.initial",
+      "verdict": "PASS",
+      "lines": [
+        2,
+        4,
+        6
+      ]
+    },
+    "before": {
+      "check": "before.initial",
+      "verdict": "PASS",
+      "lines": [
+        1,
+        3,
+        5
+      ]
+    }
+  },
+  "nodes": {
+    "after+before": {
+      "members": [
+        "after",
+        "before"
+      ],
+      "rank": 2,
+      "action": "inspect",
+      "branches": {
+        "schema1": "before.seen",
+        "schema2": "after.seen"
+      },
+      "proof": [
+        {
+          "source": "after",
+          "outcome": "normal",
+          "to": "after.seen",
+          "check": "after.inspect.observe",
+          "verdict": "PASS",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "source": "before",
+          "outcome": "normal",
+          "to": "before.seen",
+          "check": "before.inspect.observe",
+          "verdict": "PASS",
+          "lines": [
+            1
+          ]
+        }
+      ],
+      "identities": {
+        "after": "d5a02522c5c812265161976a5e142403bd26a51724c8086bb8249e3e240e1347",
+        "before": "cb66951f88e440aec74dea87cc266dd79410d38abc6d2d85b9d97a831c77f600"
+      }
+    },
+    "after.seen": {
+      "members": [
+        "after.seen"
+      ],
+      "rank": 1,
+      "action": "current",
+      "branches": {
+        "paired": "after.current"
+      },
+      "proof": [
+        {
+          "source": "after.seen",
+          "outcome": "normal",
+          "to": "after.current",
+          "check": "after.inspect.finish",
+          "verdict": "PASS",
+          "lines": [
+            2
+          ]
+        }
+      ],
+      "identities": {
+        "after.seen": "c1f15f3e734b4c0e7856412511cb3eb08b86c67305d61847f7e8c799e4bd02d7"
+      }
+    },
+    "after.current": {
+      "members": [
+        "after.current"
+      ],
+      "rank": 0,
+      "action": null,
+      "branches": {},
+      "proof": [],
+      "identities": {
+        "after.current": "3b58506ed6db2af10664b281275b44bcee763bfd8f4340c3dde4848d2a3cad68"
+      }
+    },
+    "before.seen": {
+      "members": [
+        "before.seen"
+      ],
+      "rank": 1,
+      "action": "legacy",
+      "branches": {
+        "paired": "before.legacy"
+      },
+      "proof": [
+        {
+          "source": "before.seen",
+          "outcome": "normal",
+          "to": "before.legacy",
+          "check": "before.inspect.finish",
+          "verdict": "PASS",
+          "lines": [
+            1
+          ]
+        }
+      ],
+      "identities": {
+        "before.seen": "4e477c047f90438f4e8c2e8b7b7de911ed785212bb59e09cc36f42b34666fe61"
+      }
+    },
+    "before.legacy": {
+      "members": [
+        "before.legacy"
+      ],
+      "rank": 0,
+      "action": null,
+      "branches": {},
+      "proof": [],
+      "identities": {
+        "before.legacy": "c85342fc2ab55deebbc6e6fbc87a11ca124f8820eeb9fa61711aadd052611fa7"
+      }
+    }
+  }
+}

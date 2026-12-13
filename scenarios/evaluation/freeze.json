@@ -1,0 +1,11 @@
+{
+  "scenarios/evaluation/cases.json": "494c3ac5a63b1a66ff03ad349e1d68d9df3d3497c36b4835e8a6e5c2376e2ac4",
+  "scenarios/examples/industrial.json": "f479cc03ba38751401f8b816c94e0fb8b8160445c1eaafbb48605ce23bd7c75b",
+  "scenarios/examples/relay.json": "c14c9c29607caaaf06efc9cabb8d4359f5b718c91ebb57805f228bb58964a81a",
+  "scenarios/fixtures/industrial/events.jsonl": "bd48e953ea1c5f04960e9cd74742e853db20f198b83049c2c037a7140a45db3a",
+  "scenarios/fixtures/industrial/manifest.json": "72523ea08b66777f3923afde8b926148275098296cb3a690e5508a30dee5c4ad",
+  "scenarios/fixtures/industrial/metadata.json": "76f9f6aaa3f1f550e0178a6df42432f4d0d4166d07db4855ac5d704e4a725b90",
+  "scenarios/fixtures/relay/events.jsonl": "4ba1fb043e2380d9aa5da3a854a19d2d1f1ad41ac4369858ab246f6d26ceedad",
+  "scenarios/fixtures/relay/manifest.json": "39f18abffc54845a42f136f91a70e083e76060093c8e38ad2c2de7c7b57cb110",
+  "scenarios/fixtures/relay/metadata.json": "09b40750fa0e7bbec67bdf943581c2be241ba250cbb1af229ba0949f7c3f97ec"
+}

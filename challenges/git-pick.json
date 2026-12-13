@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "git-pick",
+  "components": {
+    "git": [
+      "2.51.0"
+    ]
+  },
+  "initial": {
+    "conflict": "pick.conflict"
+  },
+  "goal": {
+    "deployment": "restored"
+  },
+  "invariant": "Retain the deployed commit throughout the conflicted single-commit cherry-pick and abort.",
+  "fault_budget": 1,
+  "assumptions": [
+    "A merge conflict pauses a single cherry-pick on a disposable repository with an initially clean index.",
+    "No concurrent writer or second interruption during abort."
+  ],
+  "limits": {
+    "beliefs": 8,
+    "choices": 8,
+    "intervention_sets": 2
+  },
+  "interventions": {},
+  "states": {
+    "conflict": {
+      "versions": {
+        "git": "2.51.0"
+      },
+      "persistent": {
+        "deployment": "conflict"
+      },
+      "observation": "unmerged",
+      "invariant": true
+    },
+    "restored": {
+      "versions": {
+        "git": "2.51.0"
+      },
+      "persistent": {
+        "deployment": "restored"
+      },
+      "observation": "clean",
+      "invariant": true
+    }
+  },
+  "actions": {
+    "abort": {
+      "requires": [],
+      "from": {
+        "conflict": [
+          {
+            "to": "restored",
+            "check": "pick.abort",
+            "outcome": "normal"
+          }
+        ]
+      }
+    }
+  }
+}

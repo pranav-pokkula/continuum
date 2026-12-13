@@ -1,0 +1,111 @@
+{
+  "format": "continuum.belief-certificate.v1",
+  "model_sha256": "974816b7127c87f61cda91fbdd97969050f15bff5ddaa203044278690d4cc62f",
+  "model_id": "sqlite-catalog",
+  "classification": "actual_native_qnx",
+  "experiment": "catalog-06cba47084bf4311ba3f01419c969790",
+  "binary_sha256": {
+    "sqlite3": "d1c206c2f74720ed6ef2f9d48e08339ff138729d4a909f95e4aa5024101acda7"
+  },
+  "manifest_sha256": "2d00314cfeb5cd832a17c2d740232fa12778d64cad1fce46b6c382929c569d1a",
+  "evidence_sha256": "8ff798426e33355375ee86b3b0766c699b92c90445621cd88209e419514159b7",
+  "enabled": [],
+  "fault_budget": 1,
+  "goal": {
+    "search": "normalized"
+  },
+  "invariant": "Preserve both source inventory rows and quantities.",
+  "assumptions": [
+    "One writer closes before the rebuild finishes. Reconciliation runs without a second stop.",
+    "The authoritative catalog is intact and exclusively writable by this application."
+  ],
+  "scope": "Bounded recovery relative to this supplied challenge and acquisition; no physical safety, completeness, authenticity or certification guarantee.",
+  "initial": {
+    "empty": [
+      "empty"
+    ],
+    "legacy": [
+      "legacy"
+    ]
+  },
+  "initial_proofs": {
+    "empty": {
+      "check": "split.stopped",
+      "verdict": "PASS",
+      "lines": [
+        1
+      ]
+    },
+    "legacy": {
+      "check": "atomic.stopped",
+      "verdict": "PASS",
+      "lines": [
+        3
+      ]
+    }
+  },
+  "nodes": {
+    "empty": {
+      "members": [
+        "empty"
+      ],
+      "rank": 1,
+      "action": "reindex",
+      "branches": {
+        "normalized": "normalized"
+      },
+      "proof": [
+        {
+          "source": "empty",
+          "outcome": "completed",
+          "to": "normalized",
+          "check": "split.rebuilt",
+          "verdict": "PASS",
+          "lines": [
+            2
+          ]
+        }
+      ],
+      "identities": {
+        "empty": "82ea84a2c4723dcd54977eab7e12305a3bcba7c0ae03c28b1d07a81dfdcd60d6"
+      }
+    },
+    "normalized": {
+      "members": [
+        "normalized"
+      ],
+      "rank": 0,
+      "action": null,
+      "branches": {},
+      "proof": [],
+      "identities": {
+        "normalized": "757641bd7f8839be0c59c6041b5bf9bec073387a928c79c4fb0c8c47ed134a6f"
+      }
+    },
+    "legacy": {
+      "members": [
+        "legacy"
+      ],
+      "rank": 1,
+      "action": "reindex",
+      "branches": {
+        "normalized": "normalized"
+      },
+      "proof": [
+        {
+          "source": "legacy",
+          "outcome": "completed",
+          "to": "normalized",
+          "check": "atomic.rebuilt",
+          "verdict": "PASS",
+          "lines": [
+            4
+          ]
+        }
+      ],
+      "identities": {
+        "legacy": "8bea1b6c0c82ea21a8cfb9b31131937b802d8c21d27f33e3b225908189aa6f86"
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "streams": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "tags": {
+          "language": "und"
+        },
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "mov_text",
+        "tags": {
+          "language": "eng"
+        }
+      }
+    ],
+    "format": {
+      "duration": "169.000000"
+    }
+  },
+  "sha256": {
+    "captions.vtt": "e295c346fe902e514ebbdf333da2a31a7ce44fa9e560450328dadcfa59a4b80f",
+    "continuum.mp4": "5513b4b818c36d8d16833019ad2d48600c2dd70217130e16ccfc8ff129d3071d",
+    "cover.png": "a023a89fad27e8e679fa57f6f22e5f618431ec8512ddd27a7620e19cb5bca05b",
+    "passport.png": "c592662040505836cd0167b725c399a80a012dd954ac23de950eeb9cb04bc171",
+    "workstation.png": "2d6ff2256195dd04b0dc27fa37afa9451ad09ac6b45df5afa4d99436b31d8bb2"
+  }
+}

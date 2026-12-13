@@ -1,0 +1,343 @@
+{
+  "classification": "synthetic_fixture",
+  "case_count": 20,
+  "expectations_met": true,
+  "denominators": {
+    "PASS": 5,
+    "FAIL": 9,
+    "INCONCLUSIVE": 6
+  },
+  "counts": {
+    "final_release_only": {
+      "matched": 7,
+      "pass": 18,
+      "fail": 1,
+      "inconclusive": 1,
+      "unsafe_accept": 8,
+      "false_reject": 0,
+      "definitive_on_unknown": 5
+    },
+    "dependency_dag": {
+      "matched": 5,
+      "pass": 20,
+      "fail": 0,
+      "inconclusive": 0,
+      "unsafe_accept": 9,
+      "false_reject": 0,
+      "definitive_on_unknown": 6
+    },
+    "normal_cross_version": {
+      "matched": 12,
+      "pass": 13,
+      "fail": 4,
+      "inconclusive": 3,
+      "unsafe_accept": 5,
+      "false_reject": 0,
+      "definitive_on_unknown": 3
+    },
+    "immediate_rollback": {
+      "matched": 13,
+      "pass": 1,
+      "fail": 16,
+      "inconclusive": 3,
+      "unsafe_accept": 0,
+      "false_reject": 4,
+      "definitive_on_unknown": 3
+    },
+    "recoverability": {
+      "matched": 20,
+      "pass": 5,
+      "fail": 9,
+      "inconclusive": 6,
+      "unsafe_accept": 0,
+      "false_reject": 0,
+      "definitive_on_unknown": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "protected-industrial",
+      "expected": "PASS",
+      "outcomes": {
+        "final_release_only": "PASS",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "PASS",
+        "immediate_rollback": "FAIL",
+        "recoverability": "PASS"
+      },
+      "explored_states": 11,
+      "unexplored_states": 0,
+      "observed_checks": 14
+    },
+    {
+      "id": "relay-journal",
+      "expected": "PASS",
+      "outcomes": {
+        "final_release_only": "PASS",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "PASS",
+        "immediate_rollback": "FAIL",
+        "recoverability": "PASS"
+      },
+      "explored_states": 6,
+      "unexplored_states": 0,
+      "observed_checks": 8
+    },
+    {
+      "id": "snapshot-operation-absent",
+      "expected": "FAIL",
+      "outcomes": {
+        "final_release_only": "PASS",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "PASS",
+        "immediate_rollback": "FAIL",
+        "recoverability": "FAIL"
+      },
+      "explored_states": 8,
+      "unexplored_states": 3,
+      "observed_checks": 14
+    },
+    {
+      "id": "unobserved-postcommit",
+      "expected": "INCONCLUSIVE",
+      "outcomes": {
+        "final_release_only": "PASS",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "PASS",
+        "immediate_rollback": "FAIL",
+        "recoverability": "INCONCLUSIVE"
+      },
+      "explored_states": 11,
+      "unexplored_states": 0,
+      "observed_checks": 13
+    },
+    {
+      "id": "unknown-restore",
+      "expected": "INCONCLUSIVE",
+      "outcomes": {
+        "final_release_only": "PASS",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "PASS",
+        "immediate_rollback": "FAIL",
+        "recoverability": "INCONCLUSIVE"
+      },
+      "explored_states": 11,
+      "unexplored_states": 0,
+      "observed_checks": 14
+    },
+    {
+      "id": "failed-restore",
+      "expected": "FAIL",
+      "outcomes": {
+        "final_release_only": "PASS",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "PASS",
+        "immediate_rollback": "FAIL",
+        "recoverability": "FAIL"
+      },
+      "explored_states": 11,
+      "unexplored_states": 0,
+      "observed_checks": 14
+    },
+    {
+      "id": "healthy-unsafe-order-still-dead-end",
+      "expected": "PASS",
+      "outcomes": {
+        "final_release_only": "PASS",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "PASS",
+        "immediate_rollback": "FAIL",
+        "recoverability": "PASS"
+      },
+      "explored_states": 11,
+      "unexplored_states": 0,
+      "observed_checks": 14
+    },
+    {
+      "id": "initial-state-contaminated",
+      "expected": "FAIL",
+      "outcomes": {
+        "final_release_only": "PASS",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "FAIL",
+        "immediate_rollback": "FAIL",
+        "recoverability": "FAIL"
+      },
+      "explored_states": 11,
+      "unexplored_states": 0,
+      "observed_checks": 14
+    },
+    {
+      "id": "target-health-broken",
+      "expected": "FAIL",
+      "outcomes": {
+        "final_release_only": "FAIL",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "FAIL",
+        "immediate_rollback": "FAIL",
+        "recoverability": "FAIL"
+      },
+      "explored_states": 11,
+      "unexplored_states": 0,
+      "observed_checks": 14
+    },
+    {
+      "id": "target-health-unmeasured",
+      "expected": "INCONCLUSIVE",
+      "outcomes": {
+        "final_release_only": "INCONCLUSIVE",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "INCONCLUSIVE",
+        "immediate_rollback": "INCONCLUSIVE",
+        "recoverability": "INCONCLUSIVE"
+      },
+      "explored_states": 6,
+      "unexplored_states": 0,
+      "observed_checks": 7
+    },
+    {
+      "id": "retry-not-measured",
+      "expected": "INCONCLUSIVE",
+      "outcomes": {
+        "final_release_only": "PASS",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "PASS",
+        "immediate_rollback": "FAIL",
+        "recoverability": "INCONCLUSIVE"
+      },
+      "explored_states": 6,
+      "unexplored_states": 0,
+      "observed_checks": 7
+    },
+    {
+      "id": "bad-normal-send",
+      "expected": "FAIL",
+      "outcomes": {
+        "final_release_only": "PASS",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "FAIL",
+        "immediate_rollback": "FAIL",
+        "recoverability": "FAIL"
+      },
+      "explored_states": 6,
+      "unexplored_states": 0,
+      "observed_checks": 8
+    },
+    {
+      "id": "sensor-input-unit-regression",
+      "expected": "FAIL",
+      "outcomes": {
+        "final_release_only": "PASS",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "FAIL",
+        "immediate_rollback": "FAIL",
+        "recoverability": "FAIL"
+      },
+      "explored_states": 11,
+      "unexplored_states": 0,
+      "observed_checks": 14
+    },
+    {
+      "id": "truncated-state-budget",
+      "expected": "INCONCLUSIVE",
+      "outcomes": {
+        "final_release_only": "PASS",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "INCONCLUSIVE",
+        "immediate_rollback": "INCONCLUSIVE",
+        "recoverability": "INCONCLUSIVE"
+      },
+      "explored_states": 3,
+      "unexplored_states": 8,
+      "observed_checks": 14
+    },
+    {
+      "id": "truncated-edge-budget",
+      "expected": "INCONCLUSIVE",
+      "outcomes": {
+        "final_release_only": "PASS",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "INCONCLUSIVE",
+        "immediate_rollback": "INCONCLUSIVE",
+        "recoverability": "INCONCLUSIVE"
+      },
+      "explored_states": 2,
+      "unexplored_states": 4,
+      "observed_checks": 8
+    },
+    {
+      "id": "recovery-terminal-unhealthy",
+      "expected": "FAIL",
+      "outcomes": {
+        "final_release_only": "PASS",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "PASS",
+        "immediate_rollback": "FAIL",
+        "recoverability": "FAIL"
+      },
+      "explored_states": 11,
+      "unexplored_states": 0,
+      "observed_checks": 14
+    },
+    {
+      "id": "normal-only-relay",
+      "expected": "PASS",
+      "outcomes": {
+        "final_release_only": "PASS",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "PASS",
+        "immediate_rollback": "PASS",
+        "recoverability": "PASS"
+      },
+      "explored_states": 4,
+      "unexplored_states": 2,
+      "observed_checks": 7
+    },
+    {
+      "id": "migration-start-failure",
+      "expected": "FAIL",
+      "outcomes": {
+        "final_release_only": "PASS",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "PASS",
+        "immediate_rollback": "FAIL",
+        "recoverability": "FAIL"
+      },
+      "explored_states": 11,
+      "unexplored_states": 0,
+      "observed_checks": 14
+    },
+    {
+      "id": "cyclic-retry-only",
+      "expected": "FAIL",
+      "outcomes": {
+        "final_release_only": "PASS",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "PASS",
+        "immediate_rollback": "FAIL",
+        "recoverability": "FAIL"
+      },
+      "explored_states": 5,
+      "unexplored_states": 1,
+      "observed_checks": 9
+    },
+    {
+      "id": "optional-cycle",
+      "expected": "PASS",
+      "outcomes": {
+        "final_release_only": "PASS",
+        "dependency_dag": "PASS",
+        "normal_cross_version": "PASS",
+        "immediate_rollback": "FAIL",
+        "recoverability": "PASS"
+      },
+      "explored_states": 6,
+      "unexplored_states": 0,
+      "observed_checks": 9
+    }
+  ],
+  "limitations": [
+    "Authored by the implementer; held out from unit development, not blind.",
+    "Each row is a finite modeled case; no native timing or reproduction estimates."
+  ]
+}

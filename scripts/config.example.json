@@ -1,0 +1,10 @@
+{
+  "profile": "qnx",
+  "context": "colima-qnx",
+  "container": "qnx-build",
+  "image_dir": "~/qnx-local/sdk/images/qemu/qemu/output",
+  "sdk": "/home/developer/qnx800",
+  "workspace": "/home/developer/work/continuum",
+  "ssh_user": "qnxuser",
+  "ssh_port": 2222
+}

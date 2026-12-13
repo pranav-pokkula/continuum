@@ -1,0 +1,640 @@
+{
+  "id": "industrial",
+  "title": "Industrial threshold controller",
+  "assumptions": [
+    "One modeled interruption at the post-commit migration checkpoint.",
+    "An interruption may terminate at the approved 221 release with the original threshold restored.",
+    "During an interrupted update the allowed responses are rollback or snapshot restoration. Forward restart is outside this experiment.",
+    "Other upgrade actions have only their declared normal outcomes; arbitrary power loss and repeated faults are outside the model."
+  ],
+  "services": {
+    "sensor": {
+      "versions": {
+        "1": "sensor-v1",
+        "2": "sensor-v2"
+      },
+      "depends_on": [],
+      "role": "Publishes calibrated industrial temperature"
+    },
+    "controller": {
+      "versions": {
+        "1": "controller-v1",
+        "2": "controller-v2"
+      },
+      "depends_on": [
+        "sensor",
+        "config"
+      ],
+      "role": "Negotiates sensor wire schema and checks value semantics"
+    },
+    "config": {
+      "versions": {
+        "1": "config-v1",
+        "2": "config-v2"
+      },
+      "depends_on": [],
+      "role": "Serves persistent alarm threshold"
+    }
+  },
+  "initial": "initial",
+  "desired": "desired",
+  "approved_recovery": [
+    "restored"
+  ],
+  "states": {
+    "initial": {
+      "versions": {
+        "sensor": "1",
+        "controller": "1",
+        "config": "1"
+      },
+      "availability": {
+        "sensor": "up",
+        "controller": "up",
+        "config": "up"
+      },
+      "communication": {
+        "telemetry": "wire1",
+        "config": "connected"
+      },
+      "persistent": {
+        "schema": "1",
+        "threshold_mC": "45000",
+        "snapshot": "absent"
+      },
+      "workload": {
+        "temperature_mC": "42000"
+      },
+      "contracts": [
+        "service_health",
+        "wire_semantics",
+        "threshold_state",
+        "checkpoint"
+      ],
+      "recovery": [
+        "rollback"
+      ],
+      "history": [],
+      "fault_budget": 1,
+      "health": "initial.health"
+    },
+    "controller_ready": {
+      "versions": {
+        "sensor": "1",
+        "controller": "2",
+        "config": "1"
+      },
+      "availability": {
+        "sensor": "up",
+        "controller": "up",
+        "config": "up"
+      },
+      "communication": {
+        "telemetry": "wire1",
+        "config": "connected"
+      },
+      "persistent": {
+        "schema": "1",
+        "threshold_mC": "45000",
+        "snapshot": "absent"
+      },
+      "workload": {
+        "temperature_mC": "42000"
+      },
+      "contracts": [
+        "service_health",
+        "wire_semantics",
+        "threshold_state",
+        "checkpoint"
+      ],
+      "recovery": [
+        "rollback"
+      ],
+      "history": [],
+      "fault_budget": 1,
+      "health": null
+    },
+    "sensor_ready": {
+      "versions": {
+        "sensor": "2",
+        "controller": "2",
+        "config": "1"
+      },
+      "availability": {
+        "sensor": "up",
+        "controller": "up",
+        "config": "up"
+      },
+      "communication": {
+        "telemetry": "wire2",
+        "config": "connected"
+      },
+      "persistent": {
+        "schema": "1",
+        "threshold_mC": "45000",
+        "snapshot": "absent"
+      },
+      "workload": {
+        "temperature_mC": "42000"
+      },
+      "contracts": [
+        "service_health",
+        "wire_semantics",
+        "threshold_state",
+        "checkpoint"
+      ],
+      "recovery": [
+        "rollback"
+      ],
+      "history": [],
+      "fault_budget": 1,
+      "health": null
+    },
+    "config_ready": {
+      "versions": {
+        "sensor": "2",
+        "controller": "2",
+        "config": "2"
+      },
+      "availability": {
+        "sensor": "up",
+        "controller": "up",
+        "config": "up"
+      },
+      "communication": {
+        "telemetry": "wire2",
+        "config": "connected"
+      },
+      "persistent": {
+        "schema": "1",
+        "threshold_mC": "45000",
+        "snapshot": "absent"
+      },
+      "workload": {
+        "temperature_mC": "42000"
+      },
+      "contracts": [
+        "service_health",
+        "wire_semantics",
+        "threshold_state",
+        "checkpoint"
+      ],
+      "recovery": [
+        "rollback"
+      ],
+      "history": [],
+      "fault_budget": 1,
+      "health": null
+    },
+    "snapshot_ready": {
+      "versions": {
+        "sensor": "2",
+        "controller": "2",
+        "config": "2"
+      },
+      "availability": {
+        "sensor": "up",
+        "controller": "up",
+        "config": "up"
+      },
+      "communication": {
+        "telemetry": "wire2",
+        "config": "connected"
+      },
+      "persistent": {
+        "schema": "1",
+        "threshold_mC": "45000",
+        "snapshot": "schema1:45000"
+      },
+      "workload": {
+        "temperature_mC": "42000"
+      },
+      "contracts": [
+        "service_health",
+        "wire_semantics",
+        "threshold_state",
+        "checkpoint"
+      ],
+      "recovery": [
+        "restore",
+        "rollback"
+      ],
+      "history": [
+        "saved_schema1"
+      ],
+      "fault_budget": 1,
+      "health": null
+    },
+    "exposed": {
+      "versions": {
+        "sensor": "2",
+        "controller": "2",
+        "config": "2"
+      },
+      "availability": {
+        "sensor": "up",
+        "controller": "up",
+        "config": "down"
+      },
+      "communication": {
+        "telemetry": "wire2",
+        "config": "unavailable"
+      },
+      "persistent": {
+        "schema": "2",
+        "threshold_mC": "45000",
+        "snapshot": "absent"
+      },
+      "workload": {
+        "temperature_mC": "42000"
+      },
+      "contracts": [
+        "service_health",
+        "wire_semantics",
+        "threshold_state",
+        "checkpoint"
+      ],
+      "recovery": [
+        "rollback"
+      ],
+      "history": [
+        "committed_before_reply"
+      ],
+      "fault_budget": 0,
+      "health": null
+    },
+    "protected": {
+      "versions": {
+        "sensor": "2",
+        "controller": "2",
+        "config": "2"
+      },
+      "availability": {
+        "sensor": "up",
+        "controller": "up",
+        "config": "down"
+      },
+      "communication": {
+        "telemetry": "wire2",
+        "config": "unavailable"
+      },
+      "persistent": {
+        "schema": "2",
+        "threshold_mC": "45000",
+        "snapshot": "schema1:45000"
+      },
+      "workload": {
+        "temperature_mC": "42000"
+      },
+      "contracts": [
+        "service_health",
+        "wire_semantics",
+        "threshold_state",
+        "checkpoint"
+      ],
+      "recovery": [
+        "restore",
+        "rollback"
+      ],
+      "history": [
+        "saved_schema1",
+        "committed_before_reply"
+      ],
+      "fault_budget": 0,
+      "health": null
+    },
+    "bad_rollback": {
+      "versions": {
+        "sensor": "2",
+        "controller": "2",
+        "config": "1"
+      },
+      "availability": {
+        "sensor": "up",
+        "controller": "up",
+        "config": "failed"
+      },
+      "communication": {
+        "telemetry": "wire2",
+        "config": "unavailable"
+      },
+      "persistent": {
+        "schema": "2",
+        "threshold_mC": "45000",
+        "snapshot": "absent"
+      },
+      "workload": {
+        "temperature_mC": "42000"
+      },
+      "contracts": [
+        "service_health",
+        "wire_semantics",
+        "threshold_state",
+        "checkpoint"
+      ],
+      "recovery": [
+        "rollback"
+      ],
+      "history": [
+        "committed_before_reply",
+        "rollback_incompatible"
+      ],
+      "fault_budget": 0,
+      "health": null
+    },
+    "early_sensor": {
+      "versions": {
+        "sensor": "2",
+        "controller": "1",
+        "config": "1"
+      },
+      "availability": {
+        "sensor": "up",
+        "controller": "up",
+        "config": "up"
+      },
+      "communication": {
+        "telemetry": "wire2",
+        "config": "connected"
+      },
+      "persistent": {
+        "schema": "1",
+        "threshold_mC": "45000",
+        "snapshot": "absent"
+      },
+      "workload": {
+        "temperature_mC": "42000"
+      },
+      "contracts": [
+        "service_health",
+        "wire_semantics",
+        "threshold_state",
+        "checkpoint"
+      ],
+      "recovery": [
+        "rollback"
+      ],
+      "history": [
+        "negotiation_failed"
+      ],
+      "fault_budget": 1,
+      "health": null
+    },
+    "restored": {
+      "versions": {
+        "sensor": "2",
+        "controller": "2",
+        "config": "1"
+      },
+      "availability": {
+        "sensor": "up",
+        "controller": "up",
+        "config": "up"
+      },
+      "communication": {
+        "telemetry": "wire2",
+        "config": "connected"
+      },
+      "persistent": {
+        "schema": "1",
+        "threshold_mC": "45000",
+        "snapshot": "absent"
+      },
+      "workload": {
+        "temperature_mC": "42000"
+      },
+      "contracts": [
+        "service_health",
+        "wire_semantics",
+        "threshold_state",
+        "checkpoint"
+      ],
+      "recovery": [
+        "rollback"
+      ],
+      "history": [
+        "restored_schema1"
+      ],
+      "fault_budget": 0,
+      "health": "restored.health"
+    },
+    "desired": {
+      "versions": {
+        "sensor": "2",
+        "controller": "2",
+        "config": "2"
+      },
+      "availability": {
+        "sensor": "up",
+        "controller": "up",
+        "config": "up"
+      },
+      "communication": {
+        "telemetry": "wire2",
+        "config": "connected"
+      },
+      "persistent": {
+        "schema": "2",
+        "threshold_mC": "45000",
+        "snapshot": "absent"
+      },
+      "workload": {
+        "temperature_mC": "42000"
+      },
+      "contracts": [
+        "service_health",
+        "wire_semantics",
+        "threshold_state",
+        "checkpoint"
+      ],
+      "recovery": [
+        "rollback"
+      ],
+      "history": [],
+      "fault_budget": 1,
+      "health": "desired.health"
+    }
+  },
+  "checks": {
+    "initial.health": {
+      "contract": "service_health",
+      "expected": "All three version 1 services communicate and return the expected threshold and reading."
+    },
+    "controller.upgrade": {
+      "contract": "wire_semantics",
+      "expected": "Controller 2 reads sensor 1 with config 1."
+    },
+    "sensor.early_upgrade": {
+      "contract": "wire_semantics",
+      "expected": "Controller 1 decodes sensor 2 telemetry."
+    },
+    "sensor.upgrade": {
+      "contract": "wire_semantics",
+      "expected": "Controller 2 decodes sensor 2."
+    },
+    "config.upgrade": {
+      "contract": "threshold_state",
+      "expected": "Config 2 reads schema 1 and serves the same threshold."
+    },
+    "config.snapshot": {
+      "contract": "threshold_state",
+      "expected": "An independently restorable copy of schema 1 exists."
+    },
+    "migrate.normal": {
+      "contract": "threshold_state",
+      "expected": "Config 2 commits schema 2 and verifies its threshold."
+    },
+    "migrate.interrupt": {
+      "contract": "checkpoint",
+      "expected": "Config 2 exits after schema 2 commit before replying, with no snapshot."
+    },
+    "protected_migrate.normal": {
+      "contract": "threshold_state",
+      "expected": "Migration completes, temporary snapshot is retired, and schema 2 is readable."
+    },
+    "protected_migrate.interrupt": {
+      "contract": "checkpoint",
+      "expected": "Config 2 exits after commit and the schema 1 snapshot survives."
+    },
+    "rollback.exposed": {
+      "contract": "service_health",
+      "expected": "Config 1 can serve the threshold from the committed state."
+    },
+    "restore.protected": {
+      "contract": "threshold_state",
+      "expected": "Restore schema 1 and restart config 1 with its original threshold."
+    },
+    "desired.health": {
+      "contract": "service_health",
+      "expected": "All version 2 services are operational with readable schema 2."
+    },
+    "restored.health": {
+      "contract": "service_health",
+      "expected": "Recovered release 221 operates with its original threshold."
+    }
+  },
+  "actions": [
+    {
+      "id": "upgrade-controller",
+      "from": "initial",
+      "kind": "upgrade",
+      "service": "controller",
+      "outcomes": {
+        "normal": {
+          "to": "controller_ready",
+          "check": "controller.upgrade"
+        }
+      }
+    },
+    {
+      "id": "upgrade-sensor",
+      "from": "initial",
+      "kind": "upgrade",
+      "service": "sensor",
+      "outcomes": {
+        "normal": {
+          "to": "early_sensor",
+          "check": "sensor.early_upgrade"
+        }
+      }
+    },
+    {
+      "id": "upgrade-sensor",
+      "from": "controller_ready",
+      "kind": "upgrade",
+      "service": "sensor",
+      "outcomes": {
+        "normal": {
+          "to": "sensor_ready",
+          "check": "sensor.upgrade"
+        }
+      }
+    },
+    {
+      "id": "upgrade-config",
+      "from": "sensor_ready",
+      "kind": "upgrade",
+      "service": "config",
+      "outcomes": {
+        "normal": {
+          "to": "config_ready",
+          "check": "config.upgrade"
+        }
+      }
+    },
+    {
+      "id": "take-snapshot",
+      "from": "config_ready",
+      "kind": "snapshot",
+      "service": "config",
+      "outcomes": {
+        "normal": {
+          "to": "snapshot_ready",
+          "check": "config.snapshot"
+        }
+      }
+    },
+    {
+      "id": "migrate",
+      "from": "config_ready",
+      "kind": "migrate",
+      "service": "config",
+      "outcomes": {
+        "normal": {
+          "to": "desired",
+          "check": "migrate.normal"
+        },
+        "after_commit": {
+          "to": "exposed",
+          "check": "migrate.interrupt"
+        }
+      }
+    },
+    {
+      "id": "migrate",
+      "from": "snapshot_ready",
+      "kind": "migrate",
+      "service": "config",
+      "outcomes": {
+        "normal": {
+          "to": "desired",
+          "check": "protected_migrate.normal"
+        },
+        "after_commit": {
+          "to": "protected",
+          "check": "protected_migrate.interrupt"
+        }
+      }
+    },
+    {
+      "id": "rollback",
+      "from": "exposed",
+      "kind": "rollback",
+      "service": "config",
+      "outcomes": {
+        "normal": {
+          "to": "bad_rollback",
+          "check": "rollback.exposed"
+        }
+      }
+    },
+    {
+      "id": "restore-and-rollback",
+      "from": "protected",
+      "kind": "restore",
+      "service": "config",
+      "outcomes": {
+        "normal": {
+          "to": "restored",
+          "check": "restore.protected"
+        }
+      }
+    }
+  ],
+  "revision": 1,
+  "format": 1,
+  "limits": {
+    "states": 128,
+    "edges": 512
+  }
+}
