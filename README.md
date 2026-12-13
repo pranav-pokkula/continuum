@@ -10,7 +10,7 @@ CONTINUUM tests what an embedded software release can recover after an interrupt
 
 [Live workstation](https://continuum-tau-ten.vercel.app/?view=guide) · [Interactive codelab](https://continuum-tau-ten.vercel.app/docs/codelab/) · [Quick start](#quick-start) · [Architecture](ARCHITECTURE.md) · [Native evidence](EVIDENCE_INDEX.md)
 
-Demo video: YouTube URL pending owner upload. [Demonstration guide](docs/DEMO_SCRIPT.md)
+[Watch the 2:49 demonstration](https://youtu.be/Lz0pHefKGjU) · [Demonstration guide](docs/DEMO_SCRIPT.md)
 
 ## A restart leaves a question open
 

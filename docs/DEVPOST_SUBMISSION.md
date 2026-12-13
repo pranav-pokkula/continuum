@@ -21,4 +21,4 @@ CONTINUUM was designed and developed by Pranav Pokkula using AI-assisted enginee
 - [GitHub source](https://github.com/pranav-pokkula/continuum)
 - [Live Guided Review](https://continuum-tau-ten.vercel.app/?view=guide)
 - [Interactive codelab](https://continuum-tau-ten.vercel.app/docs/codelab/)
-- YouTube demonstration: [URL pending owner upload]
+- [YouTube demonstration](https://youtu.be/Lz0pHefKGjU)
